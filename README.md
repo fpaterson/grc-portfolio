@@ -75,6 +75,7 @@ Portfolio activities completed during the certificate program.
 * Use the NIST Cybersecurity Framework to respond to a security incident (incident report analysis). Course 3: "Connect and Protect: Networks and Network Security" Module 4: Security hardening
 * Examine and manage file permissions in Linux (least privilege). Course 4: "Tools of the Trade: Linux and SQL" Module 3: Linux commands in the Bash shell
 * Apply filters to SQL queries to investigate login attempts and employee machines. Course 4: "Tools of the Trade: Linux and SQL" Module 4: Databases and SQL
+* Analyze a vulnerable system for a small business (vulnerability assessment report). Course 5: "Assets, Threats, and Vulnerabilities" Module 3: Vulnerabilities in systems
 
 ## Areas of Interest
 
