@@ -1,91 +1,120 @@
-# Case Study: Payer–Account Holder Mismatch and KYB Refusal
+# Case Study 01 — Payer–Account Holder Mismatch: KYB Verification and Operational Risk
 
-> **Note:** This is a real yet composite case based on recurring patterns in non-custodial fintech operations. It contains no real customer data, wallet addresses, transaction hashes, volumes, dates, or partner names. Details have been generalized for portfolio purposes.
+**Category:** Fintech Operations / Compliance Operations / Operational Risk  
+**Environment:** Non-custodial payments platform  
+**Case type:** Composite case based on recurring operational patterns  
+**Data:** Generalized; no customer-identifying information included
 
-## 1. Context
+## 1. Case Overview
 
-A non-custodial payments application relies on a regulated third-party partner (the *anchor*) to handle fiat on/off-ramps and customer due diligence. Users complete onboarding with the anchor as **individuals** (KYC).
+A non-custodial payments application relied on a regulated third-party partner (the *anchor*) to provide fiat on/off-ramp services and customer due diligence.
 
-A recurring pattern emerges: some users fund their transactions from a **business bank account** (for example, an LLC or similar legal entity) while being registered only as individuals. The payer of record does not match the customer of record.
+Users completed onboarding with the partner as individuals through a KYC process. However, a recurring operational issue involved users funding transactions from business bank accounts, such as accounts held by an LLC or another legal entity, despite having only an individual customer profile.
 
-## 2. Red Flags Identified
+This created a discrepancy between the originating payer and the registered customer.
 
-- The name on the originating bank account differs from the registered customer.
-- Funds appear to originate from a legal entity, but the profile has no business relationship on file.
-- Business and personal funds are potentially commingled.
-- Refusal to complete additional verification when asked.
+## 2. Investigation and Analysis
 
-These are **indicators that require due diligence**, not proof of wrongdoing. In many cases the cause is convenience, tax structuring, or unawareness of the difference between KYC and KYB.
+I examined the mismatch between the bank account holder and the registered customer, focusing on the nature and origin of the funds and the user's response to additional verification requests.
 
-## 3. Observed Behavior
+The main questions were:
 
-When asked to open a separate business account and complete KYB with the anchor, a significant share of users decline and request an immediate refund instead. Declining to provide business verification, combined with the corporate origin of the funds, raises the case's risk profile. The anchor may then escalate under its own regulatory reporting obligations and decide whether to return or hold the funds according to its policy.
+- Did the funds originate from an account belonging to the registered customer?
+- Was the originating account held by a business or another legal entity?
+- Did the customer's existing onboarding profile reflect a business relationship?
+- Could the transaction be adequately explained and supported by additional documentation?
+- Was the customer willing to complete the appropriate business verification process?
 
-## 4. Risk Assessment
+An important distinction was necessary: a payer/customer mismatch is a risk indicator requiring further due diligence, not proof of money laundering or other wrongdoing.
 
-| **Risk** | **Likelihood** | **Impact** | **Rating** |
-| :--- | :-: | :-: | :-: |
-| Incomplete due diligence (KYC applied where KYB is required) | High | Medium | High |
-| Commingling of personal and business funds / misuse of corporate structure | Medium | Medium | Medium |
-| Circumvention of onboarding controls | Medium | High | High |
-| Regulatory and reputational exposure for the app and the anchor | Medium | High | High |
-| Money laundering (unconfirmed, indicator-based) | Low | High | Medium |
+Possible explanations included convenience, differences in personal and business financial arrangements, or a lack of understanding of the distinction between individual KYC and business KYB requirements.
 
-*Ratings are qualitative and illustrative.*
+## 3. Key Findings
 
-## 5. Control Gaps
+- Some users funded transactions from business bank accounts while registered as individuals.
+- The originating payer therefore did not match the customer of record.
+- The existing individual verification did not establish the business relationship behind the funds.
+- When asked to open a separate business account and complete KYB with the regulated partner, some users declined and requested an immediate refund instead.
+- Refusal to complete additional verification, considered alongside the corporate origin of the funds, increased the need for further review.
 
-1. **Detection happens after the deposit**, not at onboarding. The mismatch is found reactively.
-2. **No upfront declaration** of expected source of funds or intended use (personal vs business).
-3. **Limited automated name matching** between the originating account holder and the registered customer.
-4. **Unclear ownership of the decision** between the app and the anchor when a user refuses KYB.
+The available information did not, by itself, establish that the activity was criminal or that money laundering had occurred.
 
-## 6. Recommended Controls
+## 4. Root Cause and Contributing Factors
 
-**Preventive**
+The immediate issue was a mismatch between the legal entity originating the funds and the individual registered on the platform.
 
-- Ask at onboarding whether funds will come from a personal or business account, and route business users to KYB from the start.
-- Show clear in-app messaging: the sender's name must match the registered account holder.
+The broader operational weakness was that the distinction between personal and business funding was not sufficiently addressed before the deposit took place.
 
-**Detective**
+Several factors contributed:
 
-- Automated payer-name vs customer-name matching on incoming deposits.
-- Alerts for repeated mismatches or business-looking payer names on personal profiles.
+- The onboarding process did not establish upfront whether users intended to fund transactions from personal or business accounts.
+- Payer/customer mismatches were identified reactively, after deposits had already been initiated.
+- Automated matching between the originating account holder and the registered customer was limited.
+- Responsibility for handling refusals and deciding on the next steps was not always clearly defined between the application and its regulated partner.
 
-**Corrective**
+## 5. Control Observations
 
-- A documented playbook for mismatches: request, deadline, escalation, refund or hold.
-- Clear criteria for when the case moves from support to compliance review.
+The existing process relied heavily on identifying discrepancies after funds had entered the payment flow.
 
-## 7. Escalation Workflow
+This created operational friction: users could complete individual onboarding and initiate a transaction before the platform identified that the source account belonged to a business.
 
-1. **Detect** a mismatch between the payer of record and the registered customer.
-2. **Request** that the user open a business account and complete KYB, with a clear explanation and deadline.
-3. **Assess** the response. If the user completes KYB, process normally.
-4. **Escalate** to the anchor and compliance if the user refuses or the explanation is inconsistent.
-5. **Resolve** according to the anchor's policy (refund, hold, or further review). The app does not inform the user of any regulatory reporting decision.
+The main control limitations were:
 
-## 8. Key Risk Indicators (KRIs)
+- **Onboarding:** No upfront declaration of whether the expected source of funds was personal or business.
+- **Detection:** Limited automated comparison between payer and customer names.
+- **Escalation:** Unclear ownership of decisions when a user declined KYB.
+- **Case resolution:** The process required coordination with the regulated partner to determine whether funds should be returned, held, or reviewed further.
 
-- Percentage of deposits with a payer/customer name mismatch.
-- Percentage of mismatches resolved through KYB completion vs refusal.
-- Average time from detection to resolution.
-- Number of cases escalated to the anchor per period.
+## 6. Recommendations
 
-## 9. Alignment with Recognized Standards (Retrospective)
+1. Ask users during onboarding whether they intend to fund transactions from personal or business bank accounts.
+2. Route users intending to operate through a business account to the appropriate KYB process.
+3. Clearly communicate that the originating bank account holder should match the registered customer.
+4. Introduce automated payer-name versus customer-name matching for incoming deposits.
+5. Establish alerts for repeated mismatches and business account origins associated with individual profiles.
+6. Document a standard procedure for handling mismatches, including verification requests, deadlines, escalation, and resolution.
+7. Define the respective responsibilities of the application and the regulated partner when additional verification is refused.
 
-The controls in this case come from operational experience and practical risk management, not from a formal framework. Reviewed afterwards, they are consistent with widely used standards:
+## 7. Escalation and Resolution Process
 
-- **FATF Recommendation 10 (customer due diligence):** matching the payer to the customer of record, and verifying the business when funds come from an entity.
-- **FATF Recommendation 20 (suspicious transaction reporting):** escalation to the regulated partner when a user refuses verification.
-- **FATF Recommendation 24 (transparency of legal persons):** relevant to verifying the business behind the funds.
-- **Anchor's internal policy:** governs refunds, holds, and reporting decisions.
+The operational workflow can be summarized as follows:
 
-This mapping is illustrative and is not a compliance assessment.
+1. **Detection:** Identify a discrepancy between the originating payer and the registered customer.
+2. **Verification request:** Explain the discrepancy and request that the user open a business account and complete KYB with the regulated partner.
+3. **Assessment:** Review the user's response and any additional documentation.
+4. **Escalation:** Refer unresolved or inconsistent cases to the regulated partner and the appropriate compliance function.
+5. **Resolution:** Follow the partner's applicable procedures regarding refund, holding of funds, or further review.
 
-## 10. Lessons Learned
+Customer support should communicate the verification requirements and the status of the case without disclosing confidential regulatory reporting decisions.
 
-- Source-of-funds checks are most effective at onboarding, not after the first deposit.
-- Treating a mismatch as a risk indicator, not an accusation, keeps the process fair and defensible.
-- Clear ownership between the app and the regulated partner avoids delays and inconsistent decisions.
-- Confidentiality of regulatory reporting must be built into support scripts to avoid disclosing it to the user.
+## 8. Monitoring Indicators
+
+The following indicators could help assess whether the process is working effectively:
+
+- Percentage of deposits involving payer/customer name mismatches.
+- Percentage of mismatches resolved through KYB completion.
+- Percentage of users who decline additional verification.
+- Average time between mismatch detection and case resolution.
+- Number of cases escalated to the regulated partner over a given period.
+
+These indicators would help identify recurring patterns, assess operational workload, and evaluate whether earlier verification reduces post-deposit friction.
+
+## 9. Business Impact
+
+Poorly managed payer/customer mismatches can create several operational and business consequences:
+
+- Additional support workload and manual investigation.
+- Delays in transaction resolution and refunds.
+- Customer dissatisfaction when verification requirements are introduced after funds have been deposited.
+- Increased exposure to compliance and reputational risks for both the application and its regulated partner.
+- Inconsistent case handling when responsibilities are not clearly defined.
+
+## 10. Key Takeaways
+
+This case illustrates the importance of identifying the relationship between the registered customer and the actual originator of funds.
+
+It also highlights why a mismatch should trigger further investigation rather than an automatic assumption of wrongdoing.
+
+From an operational perspective, the timing of a control matters: identifying a problem after a deposit has occurred can create avoidable friction for customers and additional work for support and compliance teams.
+
+Finally, effective escalation requires clearly defined responsibilities between the platform and its regulated partner, particularly when a customer declines additional verification.
