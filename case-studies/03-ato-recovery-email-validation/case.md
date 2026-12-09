@@ -1,122 +1,122 @@
-# Case Study: Account Takeover Mitigation via Recovery Email Validation
+# Case Study 03 — Account Takeover Risk: Recovery Email Validation
 
-> **Note:** This is a real yet composite case based on recurring patterns in non-custodial fintech operations. It contains no real customer data, wallet addresses, transaction hashes, volumes, dates, or partner names. Details have been generalized for portfolio purposes.
+**Category:** Fintech Operations / Operational Risk / Account Security  
+**Environment:** Non-custodial payments application  
+**Case type:** Composite case based on recurring operational patterns.
+
+## 1. Case Overview
+
+The application allowed users to request changes to their primary email address through the customer support team.
+
+The primary email address served as the user's main login identifier. However, support agents could not independently verify the identity of the person submitting the request. Customer identity verification was handled by a regulated third-party partner, while the application operated remotely and did not conduct its own identity verification.
+
+This created an account takeover risk. An attacker who had obtained a user's credentials or partial access to an account could attempt to change its primary email address, potentially locking the legitimate user out.
+
+The operational challenge was to introduce an additional verification step before processing a change to such a sensitive account detail.
+
+## 2. Investigation and Analysis
+
+The main risk was not simply an unauthorized change to a contact field. Changing the primary email could affect the user's ability to access and control their account.
+
+The analysis focused on three questions:
+
+- Could someone request a primary email change without demonstrating control over an existing account recovery channel?
+- What additional verification could support agents reasonably require within the application's operating model?
+- How should support handle users who refused or were unable to complete the verification step?
+
+The application could not rely on physical identity checks or direct document verification by support. The control therefore needed to use information already associated with the account.
+
+## 3. Key Findings
+
+A business rule was established requiring users to submit their primary email change request from the recovery email address previously registered on the account.
+
+This provided an additional verification step by requiring access to an existing recovery channel before the request could proceed.
+
+The control addressed an important weakness in the support workflow, but it did not independently establish the user's identity or guarantee that an account had not been compromised.
+
+The analysis also identified a second operational issue: users who could not or would not complete the verification step did not necessarily represent fraudulent activity. Some legitimate users might have lost access to their recovery email or misunderstood the requirement.
+
+## 4. Root Cause and Contributing Factors
+
+**Root cause:** The original support workflow did not require sufficient verification before processing a change to the primary account identifier.
+
+Contributing factors included:
+
+- Support agents could not independently verify the identity of the person making the request.
+- The application relied on a third-party partner for customer identity verification.
+- The primary email address was a high-impact account attribute, but changing it was handled through a remote support process.
+- No clearly defined alternative verification route existed for users who had lost access to their recovery email.
+
+The issue reflected a gap between the sensitivity of the requested account change and the level of verification available to support.
+
+## 5. Control Observations
+
+The recovery-email requirement functioned as a compensating control within the application's operational limitations.
+
+It introduced an additional verification step without requiring support agents to perform identity checks they were not equipped or authorized to conduct.
+
+However, the control had limitations:
+
+- **It was not proof of identity.** Control of the recovery email did not necessarily establish who was submitting the request.
+- **It was not a fraud detection mechanism.** A refusal or inability to complete the step was a risk indicator, not confirmation of account takeover.
+- **It introduced customer friction.** Legitimate users could find the requirement inconvenient or confusing.
+- **It lacked an alternative route.** Users who had lost access to their recovery email could become unable to update their account details.
+
+The control therefore reduced exposure to unauthorized changes but did not eliminate account takeover risk.
+
+## 6. Recommendations
+
+The following improvements would make the process more consistent and easier to manage:
+
+1. **Document the verification requirement:** Clearly explain why primary email changes require confirmation through the registered recovery email.
+2. **Define an alternative verification process:** Establish a documented escalation route for legitimate users who no longer have access to their recovery email.
+3. **Set escalation criteria:** Distinguish between refusal, inability to complete verification, and other suspicious circumstances. These situations should not automatically receive the same classification.
+4. **Clarify ownership:** Define when support should escalate a case to the relevant compliance or partner team.
+5. **Review the control periodically:** Assess whether the requirement remains appropriate and whether additional verification measures are needed.
+6. **Improve customer communication:** Use consistent explanations to reduce confusion and unnecessary support interactions.
+
+## 7. Operational Workflow and Escalation
+
+A consistent workflow could follow these steps:
+
+1. The user requests a change to their primary email address through support.
+2. Support explains that the request must also be submitted from the recovery email registered on the account.
+3. If the user completes the verification step, the request proceeds according to the applicable internal and partner procedures.
+4. If the user cannot complete the step or refuses, support records the reason and escalates the case when appropriate.
+5. Cases involving additional suspicious circumstances are referred for further review by the relevant team or partner.
+6. The outcome and reason for the decision are recorded to support consistent handling of future requests.
+
+A refusal alone should not be treated as confirmation of fraud.
+
+## 8. Monitoring Indicators
+
+The process could be monitored through the following indicators:
+
+- Number of primary email change requests received.
+- Percentage of requests completed through recovery-email validation.
+- Percentage of requests refused or abandoned.
+- Average time required to resolve a request.
+- Number of cases escalated for additional review.
+- Number of legitimate users unable to proceed because they had lost access to their recovery email.
+
+These indicators would help assess both the control's effectiveness and its operational cost.
+
+## 9. Business Impact
+
+The recovery-email requirement introduced an additional step into the support process, but addressed a potentially high-impact risk: unauthorized changes to the primary account identifier.
+
+The control also created operational trade-offs. While it increased the difficulty of attempting an account takeover through support, it could delay legitimate users who had lost access to their recovery email.
+
+Managing this trade-off required more than enforcing a verification rule. It also required consistent communication, clear escalation criteria, and a way to handle legitimate exceptions.
+
+## 10. Key Takeaways
+
+- Changes to primary account identifiers should receive a level of verification appropriate to their potential impact.
+- Operational controls can compensate for limitations in an application's identity verification capabilities, but they should not be presented as guarantees.
+- A user's refusal to complete a verification step is a risk indicator, not proof of fraudulent intent.
+- Alternative verification routes are important to avoid turning a security control into an unnecessary barrier for legitimate customers.
+- Clear escalation ownership and basic monitoring help make support decisions more consistent and defensible.
 
 ---
 
-## 1. Context
-
-A non-custodial payments application relies on a regulated third-party partner (the anchor) to handle fiat on/off-ramps and customer due diligence, including KYC.
-
-Users can request a change to their **primary email address** through the support team. The primary email is the main login identifier for the account. Because the application is non-custodial and does not perform identity verification itself, support agents have no way to physically verify the identity of the person making the request.
-
-This creates an exposure: an attacker who has obtained leaked or purchased credentials could attempt to take over an account by changing the primary email to one they control, effectively displacing the legitimate user.
-
----
-
-## 2. Risk Identified
-
-| Risk | Description |
-|---|---|
-| **Account Takeover (ATO) via email takeover** | An attacker with partial access to the account changes the primary email to lock out the legitimate user. |
-| **Identity impersonation** | The support workflow cannot independently verify the requester's identity. |
-| **Credential reuse from external breaches** | Users who reuse passwords across services are exposed when those credentials appear in leaked databases. |
-
-The primary email is not just a contact field — it is the account's identity anchor. Changing it without additional verification is a high-impact action.
-
----
-
-## 3. Control Implemented
-
-**Business rule:** To change the primary email, the user must send the same request **from the recovery email previously registered on the account**.
-
-This acts as an **out-of-band verification** step: the support agent confirms that the person requesting the change also controls the recovery channel tied to the account.
-
-The control is a **compensating control**, because:
-
-- The application cannot verify identity in person.
-- KYC and the contractual relationship with the end user rest with the anchor, not the application.
-- Support operates remotely and cannot rely on physical presence or document inspection.
-
----
-
-## 4. Limitations and False Positives
-
-The control is effective at raising the cost of ATO, but it is **not a fraud detector**. A refusal to complete the recovery-email step is a **risk indicator**, not proof of fraud.
-
-Legitimate users may decline or abandon the process for reasons unrelated to fraud:
-
-- **Friction:** They do not want to take an extra step for what feels like a routine request.
-- **Loss of access:** They no longer have access to the recovery email and cannot complete the verification.
-- **Distrust:** They are uncomfortable sending a request from a second account, or they suspect phishing.
-- **Confusion:** They do not understand why a second email is required.
-
-Treating every refusal as confirmed fraud would generate false positives, unfair blocks, and potential customer-treatment issues. The correct posture is: **a refusal raises the risk profile and justifies escalation or additional review, but does not by itself confirm fraud.**
-
----
-
-## 5. GRC Analysis
-
-| Aspect | Observation | GRC Domain |
-|---|---|---|
-| Access control | The primary email is the account's identity anchor; changing it is a high-impact action that requires additional verification. | Identity & Access Management |
-| Compensating control | Recovery-email validation substitutes for identity verification the application cannot perform directly. | Security Controls / Risk Treatment |
-| Fraud risk | ATO via email takeover is a known pattern in credential-stuffing and leaked-credential scenarios. | Fraud Risk Management |
-| UX vs. security trade-off | The control introduces friction for all users in order to reduce risk from a subset of malicious actors. | Governance / Risk Appetite |
-| Escalation ownership | It is not always clear when a refusal should move from support to compliance or to the anchor. | Governance / Incident Response |
-| Residual risk | Legitimate users who have lost access to their recovery email cannot complete the process; no alternative verification path is defined. | Risk Assessment / Risk Treatment |
-
----
-
-## 6. Escalation Workflow
-
-1. User requests a change to the primary email through support.
-2. Support explains the requirement: the same request must be sent from the recovery email on file.
-3. **If the user completes the step:** the change is processed according to the anchor's policy and internal procedures.
-4. **If the user refuses or cannot complete the step:** the case is flagged as a risk indicator and escalated for additional review.
-5. **If the pattern is repeated or inconsistent:** the case is escalated to the anchor and/or compliance, depending on the anchor's policy and applicable reporting obligations.
-6. The application does not inform the user of any regulatory reporting decision.
-
----
-
-## 7. Key Risk Indicators (KRIs)
-
-- Percentage of primary-email change requests that require recovery-email validation.
-- Percentage of requests completed vs. refused or abandoned.
-- Average time from request to resolution.
-- Number of cases escalated to the anchor or compliance per period.
-- Number of legitimate users blocked due to loss of access to the recovery email (a measure of false-positive cost).
-
----
-
-## 8. Alignment with Recognized Standards (Retrospective)
-
-The control in this case came from operational experience and practical risk management, not from a formal framework. Reviewed afterwards, it is consistent with widely used standards:
-
-- **NIST CSF:** PR.AA (Identity Management, Authentication, and Access Control), DE.CM (Continuous Monitoring).
-- **ISO/IEC 27001:** A.5.15 (Access Control), A.5.16 (Identity Management), A.8.5 (Secure Authentication).
-- **Applicable data protection rules:** Handling of the recovery email as personal data, including minimization and secure transmission.
-
-This mapping is illustrative and is not a compliance assessment.
-
----
-
-## 9. Lessons Learned
-
-- The recovery-email requirement is a **risk indicator**, not a fraud conclusion. The distinction matters for fair and defensible decisions.
-- A control that blocks malicious actors will also create friction for some legitimate users; that cost should be measured, not ignored.
-- There is a structural gap for legitimate users who have lost access to their recovery email. An alternative verification path should be defined and documented.
-- Clear escalation criteria reduce dependence on individual agent judgment and make outcomes more consistent.
-- Measuring refusal rates, resolution times, and false-positive costs turns the control from a rule into a managed risk.
-
----
-
-## 10. Conclusion
-
-This case illustrates how a simple business rule — requiring confirmation from the recovery email — can act as a meaningful compensating control against account takeover in an environment where the application cannot verify identity directly.
-
-From a GRC perspective, it highlights the tension between security and user experience, the difference between a risk indicator and proof of fraud, and the importance of measuring both the control's effectiveness and its cost to legitimate users.
-
----
-
-*These measures are derived from case analysis. They do not imply that the proposed controls or procedures have been formally implemented or audited.*
+*This case study is based on operational experience and retrospective analysis. It is not a formal audit or compliance assessment. Recommendations describe potential improvements and do not imply that they have been implemented.*
