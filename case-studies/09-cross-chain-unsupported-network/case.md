@@ -1,130 +1,164 @@
-# Case Study: Cross-Chain Withdrawal Incident and Network Compatibility Risk
+# Case Study 09 — Cross-Chain Withdrawal: Network Compatibility and Third-Party Dependency
 
-> **Note:** This is a real yet composite case based on recurring patterns in non-custodial fintech operations. It contains no real customer data, volumes, dates, or provider and partner names. Details have been generalized for portfolio purposes.
+**Category:** Fintech Operations / Operational Risk / Incident Management / Third-Party Risk  
+**Environment:** Non-custodial financial application supporting cross-chain transfers  
+**Case type:** Anonymized operational incident based on a real case  
+**Status:** Closed from our side; final recovery outcome not confirmed
 
-- **Domain:** GRC | Operational Risk | Incident Management | Third-Party Risk
-- **Industry:** Fintech / Digital Assets
-- **Case type:** Anonymized operational incident
-- **Framework reference:** ISO/IEC 27001:2022
-- **Status:** Closed from our side; destination recovery outcome not confirmed by the receiving provider
+## 1. Case Overview
 
-## 1. Executive Summary
+A customer initiated a USDC withdrawal through a cross-chain transfer interface, intending to deposit the funds into a third-party financial service.
 
-A customer initiated a USDC withdrawal through a cross-chain transfer interface, with the intended destination being a third-party financial service. The source transaction was confirmed on the Stellar blockchain, but the application continued to display a *Pending User Transfer* status.
+The source transaction was successfully confirmed on the Stellar blockchain, but the application continued to display a *Pending User Transfer* status.
 
-The investigation indicated that the destination service's published list of supported USDC deposit networks did not include Base, the network selected for the transfer. The interface already displayed the selected destination network and instructed the user to verify the recipient's network, and the receiving service publishes its supported networks in its documentation. The incident therefore did not stem from a missing control, but from a control that was present and did not prevent the outcome.
+The investigation found that the destination service's published list of supported USDC deposit networks did not include Base, the network selected for the transfer.
 
-This case illustrates three things: the limits of warning-based preventive controls, the gap between on-chain status and application-level status, and the dependence on third parties for recovery. The final recovery outcome was not confirmed at the time of documentation.
+The interface displayed the selected destination network and instructed the customer to verify network compatibility before proceeding. However, the application did not validate the selected network against the receiving service's supported networks.
 
-## 2. Incident Overview
+The case highlighted three operational issues:
 
-The investigation established the following facts:
+- Network compatibility depended on the customer checking information provided by a third party.
+- The application status did not clearly distinguish source-chain confirmation from completion of the overall transfer.
+- Any recovery depended on the receiving service and the customer's ability to request assistance from it.
 
-- The source transaction was recorded as successful on Stellar.
-- The transaction moved USDC from the originating account to a destination account associated with the cross-chain transfer process.
-- The transfer interface continued to display *Pending User Transfer*.
-- The intended recipient was a third-party service whose published deposit documentation did not list Base as a supported USDC deposit network.
-- The customer was advised to contact the destination service and was given the relevant transaction information.
+The investigation did not establish whether the funds were permanently lost or eventually recovered.
 
-**Important distinction:** a successful source-chain transaction does not, by itself, establish that the cross-chain transfer has settled or that the destination service has credited the recipient.
+## 2. Investigation and Analysis
 
-## 3. Existing Controls and Effectiveness
+The investigation focused on establishing what had happened to the transaction and identifying the limits of the application's ability to intervene.
 
-| Control | Type | Status | Assessment |
-|---|---|---|---|
-| Destination network displayed in the withdrawal interface | Preventive | Present | Partially effective. It informs the user but does not check the choice against the destination's capabilities. |
-| Instruction to verify the recipient's network before sending | Preventive (directive) | Present | Limited. The warning is generic, not specific to the chosen destination, and relies entirely on user diligence. |
-| Receiving service's published list of supported deposit networks | Third-party reference | Available | Effective as a reference, but outside the company's control and not integrated into the flow. |
-| Validation of the selected network against the destination's supported networks | Preventive | **Not in place** | Gap. |
-| Reconciliation of source-confirmed but still-pending transfers | Detective | **Not in place** | Gap. |
+The following facts were established:
 
-**Key observation:** a control that exists is not necessarily a control that is effective. Generic warnings depend on the user acting on them, so the residual risk remains meaningful even though the control was operating as designed.
+1. The source transaction was successfully recorded on the Stellar blockchain.
+2. The transaction moved USDC from the originating account to an account associated with the cross-chain transfer process.
+3. The application continued to display *Pending User Transfer*.
+4. The intended receiving service's published documentation did not list Base as a supported network for USDC deposits.
+5. The customer was provided with the relevant transaction information and advised to contact the receiving service.
 
-## 4. Risk Assessment
+An important distinction was made between source-chain confirmation and successful completion of the cross-chain transfer. A confirmed transaction on the source network does not establish that the destination service has received or credited the funds.
 
-Ratings are a qualitative assessment based on this single incident and should be recalibrated with incident volume data.
+The unsupported destination network was a plausible explanation for the failed credit, but the available evidence did not establish the final destination-side outcome.
 
-| Risk | Likelihood | Impact | Rating |
-|---|---|---|---|
-| R1. Network compatibility | Medium | High | **High** |
-| R2. Transaction status inconsistency | Medium | Medium | **Medium** |
-| R3. Third-party dependency | Medium | Medium | **Medium** |
+## 3. Key Findings
 
-**R1. Network compatibility risk.** Sending a digital asset over a network the receiving service does not support may prevent automatic crediting and complicate recovery. Existing controls reduce the likelihood but depend on user attention. Potential impact: temporary or permanent loss of access to funds, manual recovery costs and delays, customer dissatisfaction.
+**Network compatibility depended on user verification.** The interface displayed the selected network and included a warning, but it did not independently verify whether the receiving service supported that network.
 
-**R2. Transaction status inconsistency.** The source transaction was confirmed on-chain while the application continued to show a pending status. Potential impact: uncertainty about whether the transfer was submitted, duplicate withdrawal attempts or unnecessary support requests, and delayed incident detection.
+**The existing warning had limited preventive value.** It relied on the customer recognizing the compatibility issue and checking external documentation before confirming the withdrawal.
 
-**R3. Third-party dependency.** Completion and any recovery depend on external providers and on the receiving service's ability to access the assets on the destination network. Potential impact: limited control over recovery timelines, unclear responsibility between providers, and added support workload.
+**Application status did not provide sufficient visibility.** The source transaction was confirmed, while the application continued to show a pending status. This made it difficult to distinguish between a transaction awaiting further processing and one requiring investigation.
 
-## 5. Incident Response
+**Recovery depended on a third party.** The company could provide transaction evidence but could not determine whether the receiving service could recover or credit the funds.
 
-The response followed a fact-based troubleshooting approach:
+## 4. Root Cause and Contributing Factors
 
-1. **Transaction verification:** confirmed that the source transaction succeeded on Stellar.
-2. **Transaction identification:** reviewed the transaction details and memo to support investigation by the relevant providers.
-3. **Destination assessment:** compared the selected network against the receiving service's published deposit-network documentation.
-4. **Evidence package:** gave the customer the transaction details and memo needed for a recovery request.
-5. **Customer communication:** advised the customer to contact the receiving service.
-6. **Recovery escalation:** left the final recovery determination to the service controlling, or potentially controlling, the destination address.
+The available evidence indicated that the customer selected a destination network that was not listed among the receiving service's supported USDC deposit networks.
 
-**Decision on provider contact.** The company did not contact the receiving service directly. Only the account holder can prove ownership of the destination account to that service, and the company has no contractual relationship with it, so a request from the company would likely carry no standing. The company's role was to supply the evidence package. The trade-off is that the company cannot accelerate recovery.
+The incident was therefore associated with a network compatibility mismatch.
 
-The investigation did not establish that the funds were permanently lost, nor did it confirm recovery.
+Contributing factors included:
 
-## 6. Recommended Control Improvements
+- No validation of the selected network against the destination service's supported networks.
+- Reliance on a generic warning and customer verification.
+- Limited visibility into the transfer's progress after source-chain confirmation.
+- Dependence on the receiving service for any potential recovery.
 
-These build on the existing controls rather than replacing them.
+This analysis does not establish that the application altered the transaction, that the receiving service lost the funds, or that recovery was impossible.
 
-| Improvement | Type | Builds on | ISO/IEC 27001:2022 |
-|---|---|---|---|
-| Explicit acknowledgment before confirming (checkbox or typed confirmation) | Preventive | Existing network warning | A.8.26 |
-| Hard validation or blocking where the destination's supported networks are known | Preventive | Network display | A.8.26 |
-| Source and destination status tracking | Detective | Pending status display | A.8.16, A.8.15 |
-| Automated reconciliation of source-confirmed but pending transfers | Detective | Gap | A.8.16 |
-| Defined escalation procedure with required evidence | Corrective | Existing response steps | A.5.24, A.5.26, A.5.28 |
-| Customer communication and recovery-expectation procedure | Corrective | Existing customer advice | A.6.8, A.5.26 |
-| Periodic review of supported-network information for common destinations | Preventive | Third-party reference | A.5.19, A.5.22 |
+## 5. Control Observations
 
-Where automated validation is not feasible, an explicit acknowledgment is a proportionate fallback.
+The incident showed that the presence of a warning does not necessarily mean the underlying risk is adequately controlled.
 
-## 7. ISO/IEC 27001:2022 Mapping
-
-| Case element | Clause / Annex A control |
+| Control or process | Observation |
 |---|---|
-| Risk identification and rating (R1-R3) | Cl. 6.1.2, 8.2 |
-| Selection of improvements | Cl. 6.1.3, 8.3 |
-| Effectiveness assessment of existing controls | Cl. 9.1 |
-| Network display, warning and validation | A.8.26 Application security requirements |
-| Status tracking and reconciliation | A.8.15 Logging, A.8.16 Monitoring activities |
-| Receiving service and external providers | A.5.19 Supplier relationships, A.5.21 ICT supply chain, A.5.22 Monitoring of supplier services |
-| Triage of the event | A.5.25 Assessment and decision on events |
-| Incident handling and escalation | A.5.24, A.5.26 |
-| Evidence given to the customer and providers | A.5.28 Collection of evidence |
-| Customer reporting and communication | A.6.8 Event reporting |
-| Lessons learned and corrective action | A.5.27, Cl. 10.1, 10.2 |
+| Destination network displayed in the interface | Present. Helped inform the customer of the selected network. |
+| Instruction to verify network compatibility | Present. Relied on the customer checking external information. |
+| Receiving service's published network documentation | Available, but not integrated into the withdrawal flow. |
+| Validation against supported destination networks | Not in place. |
+| Clear distinction between source confirmation and destination completion | Insufficient. The displayed status did not make the transfer stage clear. |
+| Reconciliation of source-confirmed transfers that remained pending | No defined process was identified. |
+| Recovery escalation | The customer was given transaction information and directed to the receiving service. |
 
-*Scope note:* ISO/IEC 27001 centers on information security, so the fit here is strongest for availability and integrity of transactions. The A.8.26 mapping is the loosest and is applied by analogy to transaction integrity.
+The main control limitation was the reliance on user attention where a technical or procedural validation could potentially reduce the risk.
 
-## 8. Lessons Learned
+## 6. Recommendations
 
-- Source-chain confirmation and end-to-end payment completion must be treated as separate operational states.
-- A warning is not the same as an effective control. Controls should be assessed on whether they change user behavior, not only on whether they exist.
-- Visibility into each stage of a cross-chain transfer and defined escalation paths for transfers confirmed at the source but not credited at the destination reduce both detection time and customer uncertainty.
-- Verified facts must be kept separate from assumptions. An unsupported destination network is a plausible explanation for the failed credit, but the final cause and recoverability must be confirmed by the relevant providers.
+**1. Improve network compatibility checks**
 
-## 9. GRC Relevance
+Where reliable destination information is available, validate the selected network against the receiving service's supported deposit networks. Where automated validation is not feasible, use a more explicit confirmation step before the withdrawal is submitted.
 
-This case demonstrates practical application of:
+**2. Make the warning more specific**
 
-- Operational risk identification, rating and treatment.
-- Evaluation of existing controls, including the difference between control presence and control effectiveness.
-- Incident investigation and evidence-based documentation.
-- Third-party dependency and service-provider risk analysis.
-- Preventive, detective and corrective control design.
-- Mapping of findings to ISO/IEC 27001:2022.
+Clearly explain that the selected network must match the receiving service's supported deposit network. A generic instruction to verify the network may not be sufficient for users unfamiliar with cross-chain transfers.
 
-The objective is not to assign blame to an individual customer or provider, but to identify control improvements that reduce the likelihood and impact of similar incidents.
+**3. Improve transaction status visibility**
+
+Distinguish between source-chain confirmation, transfer processing and destination completion. The application should avoid presenting these stages as interchangeable.
+
+**4. Establish a reconciliation process**
+
+Define how to identify and review transfers that are confirmed on the source network but remain pending in the application. This could include ownership, investigation steps and escalation criteria.
+
+**5. Standardize recovery information**
+
+Create a support procedure specifying the information that should be provided to customers when a destination-side credit is not confirmed. This should include relevant transaction details and clear explanations of what the company can and cannot do.
+
+**6. Clarify third-party dependencies**
+
+Document the limits of the company's ability to intervene when the receiving service has no contractual relationship with the company and requires the account holder to submit a recovery request.
+
+## 7. Operational Workflow and Escalation
+
+A consistent response to similar incidents could follow this sequence:
+
+1. **Verify the source transaction:** confirm whether the transaction was successfully recorded on the source blockchain.
+2. **Review the transfer details:** identify the relevant destination information, network and transaction references.
+3. **Check network compatibility:** compare the selected network with the receiving service's published requirements.
+4. **Determine the application's role:** establish whether the company can provide additional information or take any action within its own systems.
+5. **Prepare the evidence:** provide the customer with the relevant transaction details and memo, where applicable.
+6. **Explain the recovery path:** direct the customer to the receiving service when the account holder must initiate the recovery request.
+7. **Document the outcome:** keep the case open for internal tracking until the company's responsibilities have been completed, while distinguishing that status from the receiving service's recovery decision.
+
+In this incident, the company did not contact the receiving service directly. The customer needed to demonstrate ownership of the destination account, and the company had no contractual relationship with that service. Its role was therefore limited to providing the transaction evidence needed for the customer's request.
+
+This approach avoided implying that the company could guarantee or directly manage recovery.
+
+## 8. Monitoring Indicators
+
+The following indicators could help identify recurring issues and assess whether improvements are working:
+
+- Number of transfers remaining pending after source-chain confirmation.
+- Average time between source confirmation and application-level completion.
+- Number of support tickets involving unsupported destination networks.
+- Percentage of pending transfers with a documented investigation outcome.
+- Number of incidents requiring customer-initiated recovery through a third party.
+
+These indicators would help distinguish isolated customer mistakes from recurring interface, monitoring or third-party dependency issues.
+
+## 9. Business Impact
+
+The incident created uncertainty for the customer and required support investigation, transaction verification and recovery guidance.
+
+Potential business impacts included:
+
+- Increased support workload.
+- Delays and uncertainty around access to funds.
+- Customer dissatisfaction and reduced confidence in the withdrawal process.
+- Reputational risk if customers perceived the application as having lost or mishandled their funds.
+- Limited ability to resolve the issue directly because recovery depended on an external service.
+
+The final recovery outcome was not confirmed, so the incident should not be described as a confirmed permanent loss of funds.
+
+## 10. Key Takeaways
+
+- A successful blockchain transaction does not necessarily mean that a cross-chain transfer has been completed.
+- Warnings are useful, but they should not be the only preventive measure when compatibility can potentially be validated.
+- Application statuses should reflect the actual stage of a transaction and provide enough information to support investigation.
+- Third-party dependencies should be considered when defining customer support responsibilities and recovery procedures.
+- Operational investigations should distinguish confirmed facts from plausible explanations and unverified outcomes.
+
+**Professional relevance:** This case demonstrates experience in transaction investigation, operational risk analysis, control effectiveness assessment, incident handling and third-party dependency management.
 
 ---
 
-*Confidentiality note: this case study is anonymized. Customer identifiers, wallet addresses, transaction hashes, internal reference numbers and provider-specific operational details have been excluded. It should be published only if permitted by applicable workplace confidentiality requirements.*
+*Confidentiality note: This case study has been anonymized for portfolio purposes. Customer identifiers, wallet addresses, transaction hashes, internal reference numbers and provider-specific operational details have been excluded. It should be published only if permitted by applicable workplace confidentiality requirements.*
+
