@@ -1,80 +1,150 @@
-# Case Study: Sanctions Geoblocking and Registration Error Handling
+# Case Study 08 — Sanctions Geoblocking: Third-Party Controls and Registration Error Handling
 
-> **Note:** This is a real yet composite case based on recurring patterns in non-custodial fintech operations. It contains no real customer data, volumes, dates, or provider and partner names. Details have been generalized for portfolio purposes.
+**Category:** Compliance Operations / Sanctions Risk / Third-Party Risk  
+**Environment:** Non-custodial fintech application operating on a public blockchain network  
+**Case type:** Composite case based on recurring operational patterns. Details have been generalized to protect customers and business partners.
 
-**Domain:** Sanctions compliance, third-party risk, incident triage, UX
-**Environment:** Non-custodial fintech app built on a public blockchain network
+## 1. Case Overview
 
----
+Users connecting from certain jurisdictions occasionally reported being unable to complete registration. Instead of receiving an explanation, they encountered a generic error message: "Something's wrong."
 
-## 1. Context
+First-line support had no clear diagnostic procedure to determine whether the issue was related to the user's location, a technical failure, or a problem with an external provider.
 
-Users from certain jurisdictions occasionally reported being unable to register on the application, receiving only a generic error screen ("Something's wrong"). First-line support had no clear diagnostic path, and the error message gave no actionable information to the user or the support team.
+Based on customer reports, the issue was suspected to involve geographic restrictions. The case was escalated to the technical team for investigation.
 
-Through customer interviews, it was suspected that the issue was related to the user's geographic location. The case was escalated to the technical team for root cause analysis.
+The incident raised several operational and compliance questions:
 
-## 2. Technical root cause
+- Was the registration failure caused by a geographic restriction enforced by a third-party provider?
+- Did the application have adequate error handling for provider-side restrictions?
+- Was the company relying on a third party for a control that it also needed to understand and monitor?
+- How could support explain registration failures without incorrectly labeling users or exposing unnecessary technical details?
 
-During registration, the system creates an account on the blockchain network. This requires fetching a source account from a third-party blockchain infrastructure provider.
+## 2. Investigation and Analysis
 
-The technical team reproduced the problem by connecting from a restricted jurisdiction: requests received an HTTP 403 Forbidden response from the provider's API gateway. The application was not programmed to handle this specific response, so it defaulted to the generic "Something's wrong" screen.
+During registration, the application created an account on the underlying blockchain network. This required retrieving a source account through an external blockchain infrastructure provider.
 
-**Caveat on the diagnosis.** A 403 is consistent with a geographic restriction, but it is not proof of one. The same status can come from VPN or IP-reputation filtering, rate limits, or a provider-side misconfiguration. The diagnosis should be confirmed with the provider (what exactly triggers a 403 on this endpoint) before every 403 is treated as a sanctions block.
+The technical team reproduced the issue by connecting from a restricted jurisdiction. Requests to the provider's API gateway returned an HTTP 403 Forbidden response.
 
-## 3. Impact
+The application did not handle this specific response separately. Instead, it displayed the same generic error message used for other failures.
 
-- Legitimate and restricted users alike could not complete registration and received no explanation.
-- Support load increased, and each case required escalation to engineering.
-- The company had no visibility into how often the block occurred or whether it was working as intended.
+An important limitation emerged during the investigation: **an HTTP 403 response is evidence of a rejected request, not proof of a sanctions-related geographic restriction.**
 
-## 4. GRC analysis
+The same response could also result from VPN or IP-reputation filtering, rate limits, or provider-side configuration issues.
 
-| Aspect | Observation | GRC domain |
-|---|---|---|
-| Sanctions & geoblocking | The provider enforces geographic restrictions to comply with sanctions regimes (e.g., OFAC, EU, UN). The application inherits them. | Regulatory compliance / AML |
-| Reliance on a third party's control | The restriction appears to be enforced by the provider, not by the application. If the company has no screening of its own, the provider's block is the only visible enforcement point. The regimes that apply to the company, depending on where it is established and operates, may differ from those the provider enforces. | Third-party risk / compliance |
-| Third-party dependency | Registration depends entirely on the provider's infrastructure. A provider-side block halts the user journey. | Third-party risk management |
-| Error handling as an accidental outcome | The generic message was an unhandled error, not a designed control. It happens to reveal little about which regions are restricted, but sanctioned jurisdictions are public information, so the security value is minimal. Meanwhile it degrades the experience of legitimate users and raises support cost. | Control design / UX |
-| Incident triage | First-line support lacked the tools or knowledge to diagnose the 403, requiring escalation to engineering. | Incident response / process |
+The investigation therefore needed to distinguish between:
 
-## 5. Control gaps
+- A geographic restriction imposed by the provider.
+- Other provider-side access restrictions.
+- Technical failures or configuration problems.
+- Application-level error-handling limitations.
 
-| Gap | Type | Observation |
-|---|---|---|
-| Generic error handling | Preventive (technical) | The app does not distinguish between a network failure, a provider outage, and a block by the provider. All map to "Something's wrong". |
-| No independent view of the restriction | Detective (compliance) | The company relies on the provider's block and has no logging or reporting on it, so it cannot tell whether the control works as intended. |
-| Support triage playbook | Detective (process) | Support agents had no checklist for registration failures (e.g., "Ask for the user's country of connection"). |
-| Misaligned UX messaging | Preventive (UX) | Users in restricted regions are left confused. A tailored message could explain unavailability without exposing technical specifics. |
+The provider's explanation of the specific restriction would be necessary before classifying every 403 response as a sanctions-related block.
+
+## 3. Key Findings
+
+The investigation identified several operational weaknesses.
+
+**Provider-side restriction:** The technical team reproduced a 403 response when connecting from a restricted jurisdiction. This was consistent with a geographic restriction enforced by the infrastructure provider, although the precise reason for the response required confirmation.
+
+**Generic error handling:** The application did not distinguish between provider restrictions, network failures, and other technical errors. All resulted in the same user-facing message.
+
+**Limited support visibility:** First-line support had no diagnostic checklist or clear way to identify the likely source of the problem. Each case therefore required technical escalation.
+
+**Third-party dependency:** Registration depended on an external provider's infrastructure and access policies. A provider-side restriction could interrupt the entire registration process.
+
+**Limited monitoring:** The company lacked a clear view of how frequently these events occurred and whether the provider's restrictions were operating as expected.
+
+## 4. Root Cause and Contributing Factors
+
+**Technical root cause:** The application did not handle HTTP 403 responses from the external provider as a distinct error condition, resulting in a generic registration failure message.
+
+**Underlying operational issue:** The registration process depended on a third-party provider's access controls without sufficient visibility into the reasons for rejected requests.
+
+Contributing factors included:
+
+- Registration depended on an external infrastructure provider.
+- Geographic restrictions appeared to be enforced at the provider level.
+- The application did not distinguish provider restrictions from other errors.
+- Support lacked a documented diagnostic procedure.
+- There was insufficient monitoring to identify recurring provider-side rejections.
+- The company's own sanctions-compliance responsibilities had not been clearly distinguished from controls inherited from the provider.
+
+The case demonstrated that a technical error can reveal a compliance-related dependency, but the technical response alone does not establish the company's overall sanctions-compliance posture.
+
+## 5. Control Observations
+
+The provider appeared to enforce geographic restrictions as part of its own access policies. However, relying on a third party's controls creates a need to understand their scope and limitations.
+
+Several control observations emerged:
+
+- **Inherited controls:** The application depended on restrictions enforced by the provider, but needed to understand which jurisdictions and activities those restrictions covered.
+- **Limited independent visibility:** Without appropriate logging and reporting, the company could not easily assess how often requests were being rejected or why.
+- **Generic error handling:** The application treated different failure scenarios as equivalent, making both diagnosis and customer communication less effective.
+- **Support triage limitations:** Agents lacked a checklist to collect relevant information, such as the user's country of connection and whether a VPN was being used.
+- **Unclear compliance boundaries:** The provider's sanctions controls did not automatically establish that the company's own legal and regulatory obligations were being met.
+
+A provider's enforcement measures should not be treated as a substitute for understanding the sanctions requirements applicable to the company itself.
 
 ## 6. Recommendations
 
-1. **Improve error handling.** Return a specific, distinguishable error for "request rejected by provider" (HTTP 403), separate from network and outage errors.
-2. **Confirm what a 403 means with the provider** and, where possible, distinguish a geographic restriction from other causes (VPN or IP filtering, rate limits, misconfiguration) before showing a region-specific message.
-3. **Update UX messaging.** Replace "Something's wrong" with a neutral message such as "Registration is currently unavailable for your connection or region." Wording that covers causes other than geography avoids mislabeling legitimate users.
-4. **Review the sanctions-compliance posture.** Assess whether the company needs its own screening or controls in addition to the provider's, and which sanctions regimes apply to the company itself.
-5. **Create a triage checklist.** Add "country of connection" and "VPN in use" as mandatory questions when investigating registration failures.
-6. **Monitor provider blocks.** Log these events. A sudden spike could indicate a misconfiguration, a provider outage, or coordinated attempts to bypass geoblocks.
+The following improvements could strengthen the process:
 
-## 7. Key risk indicators (KRIs)
+1. **Improve error handling:** Introduce distinguishable error categories for provider rejections, network failures, and service outages.
+2. **Confirm provider response semantics:** Establish what triggers an HTTP 403 on the relevant endpoint before treating it as evidence of geographic blocking.
+3. **Improve customer messaging:** Replace the generic error with neutral wording such as: "Registration is currently unavailable for your connection or region." This avoids incorrectly attributing every failure to geography.
+4. **Review sanctions responsibilities:** Assess which sanctions regimes apply to the company based on its legal structure, activities, and operating jurisdictions, and determine whether additional controls are required beyond those provided by the infrastructure provider.
+5. **Create a support triage checklist:** Include the country of connection, VPN usage, error details, and relevant timestamps when investigating registration failures.
+6. **Monitor provider rejections:** Record and review 403 responses to identify unusual increases, recurring issues, or potential provider-side changes.
+7. **Clarify third-party responsibilities:** Document which geographic restrictions are enforced by the provider and what information or reporting the company can obtain about those controls.
 
-| KRI | Data source | Illustrative alert threshold |
-|---|---|---|
-| Number of 403 responses from the provider per week | Application and gateway logs | More than double the trailing four-week average |
-| % of registration failures diagnosed as provider blocks vs. other errors | Error logs plus triage notes | Rising share of "unknown" causes |
-| Support tickets about generic registration failures | Support ticketing system | Sustained increase over the trailing four-week average |
+These recommendations describe potential improvements and do not imply that the company had implemented independent sanctions screening or additional controls.
 
-*Thresholds are illustrative and should be calibrated to actual volumes.*
+## 7. Operational Workflow and Escalation
 
-## 8. Alignment with recognized standards (retrospective)
+A structured process could follow these steps:
 
-- **FATF Recommendations:** Recommendation 6 (targeted financial sanctions related to terrorism and terrorist financing), Recommendation 7 (targeted financial sanctions related to proliferation), and Recommendation 15 (new technologies).
-- **NIST CSF 2.0:** PR.AA (identity management, authentication and access control) and RS.AN (incident analysis). The mapping of geographic restriction to access control is indicative, not exact.
-- **ISO/IEC 27001:2022:** A.5.31 (legal, statutory, regulatory and contractual requirements) and A.5.19 (information security in supplier relationships).
+1. **Initial report:** Receive the customer's report of a registration failure and record the relevant information.
+2. **Support triage:** Ask for the country of connection, whether a VPN is being used, and any available error details.
+3. **Technical classification:** Determine whether the failure is associated with a provider rejection, network issue, or application error.
+4. **Provider confirmation:** Where the response is a 403, request clarification from the provider before classifying it as a geographic or sanctions-related restriction.
+5. **Compliance assessment:** Escalate confirmed geographic restrictions or unusual patterns to the appropriate compliance contact when necessary.
+6. **Customer communication:** Explain the registration limitation using neutral language that does not make unsupported assumptions about the user's status.
+7. **Documentation:** Record the technical findings, provider response, classification, and final outcome.
 
-## 9. Lessons learned
+This workflow separates technical diagnosis from compliance assessment, reducing the risk of treating an unverified error code as a confirmed sanctions event.
 
-- Not every technical error is a defect. Some are compliance controls working as intended, just poorly communicated.
-- A third-party provider's enforcement is not the same as the company's own compliance. The company should know which controls it owns and which it inherits.
-- A status code is evidence, not a conclusion. Confirm what it means before labeling users.
-- Support teams need cross-functional knowledge (geography, sanctions, basic networking) to diagnose seemingly random registration failures.
-- An unhandled generic error is not a security control. Handle it deliberately, with a message that is neutral but useful.
+## 8. Monitoring Indicators
+
+The process could be monitored through the following indicators:
+
+- Number of HTTP 403 responses received from the provider per week.
+- Percentage of registration failures classified as provider rejections versus other technical errors.
+- Number of registration-related support tickets involving generic error messages.
+- Average time required to classify and resolve registration failures.
+- Percentage of provider rejections for which the underlying reason has been confirmed.
+- Frequency of unexplained increases in provider-side rejections.
+
+Alert thresholds should be calibrated to actual transaction and registration volumes. A sudden increase in 403 responses could indicate a change in provider policy, a technical misconfiguration, or unusual access patterns.
+
+## 9. Business Impact
+
+The incident affected both customer experience and the company's ability to monitor a potentially important compliance dependency.
+
+Legitimate users could be prevented from registering without receiving a useful explanation. At the same time, support teams had limited visibility into the cause of the failure, increasing technical escalations and operational workload.
+
+The reliance on an external provider also created a broader third-party risk: a provider-side restriction could interrupt an essential part of the customer journey.
+
+Finally, the absence of clear monitoring made it difficult to assess whether geographic restrictions were being applied consistently or whether unrelated technical failures were being mistaken for compliance controls.
+
+## 10. Key Takeaways
+
+- A third-party provider's sanctions or geographic restrictions should be understood as inherited controls, not automatically treated as proof of the company's own compliance.
+- An HTTP status code is evidence of a rejected request, not a complete explanation of why it occurred.
+- Technical error handling can have direct consequences for compliance operations and customer experience.
+- Support teams need clear diagnostic procedures to distinguish technical failures from potential compliance-related restrictions.
+- Monitoring provider-side rejections helps identify operational problems and assess the reliability of external controls.
+- Sanctions-related decisions should be based on confirmed information and applicable legal obligations, not assumptions drawn from technical errors alone.
+
+---
+
+*This case study is based on operational experience and retrospective analysis. It is not a formal audit or compliance assessment. Recommendations describe potential improvements and do not imply that they have been implemented.*
