@@ -21,7 +21,6 @@ I work in English at a professional level and can operate across international t
 
 ## Skills & Tools
 
-- **GRC frameworks**: NIST Cybersecurity Framework (CSF), ISO/IEC 27001 (Access Control, Identity Management, Supplier Relationships), FATF Recommendations
 - **Risk & controls**: Third-party risk management, Key Risk Indicators (KRIs), escalation workflows, residual risk analysis, compensating controls
 - **Domain expertise**: Non-custodial architectures, KYC/KYB, fraud detection & incident coordination, account takeover (ATO) prevention
 - **Languages**: English (professional), Spanish (native)
