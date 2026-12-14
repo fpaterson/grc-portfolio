@@ -1,18 +1,15 @@
 # GRC & Cybersecurity Portfolio
 
-## About Me
+I'm a FinTech Operations & Risk professional with **3.5+ years of experience** in a blockchain-based (**Stellar**) non-custodial financial application, moving deeper into **Governance, Risk, and Compliance (GRC)** and cybersecurity.
 
-I'm a FinTech Operations professional with 3.5 years and counting of experience in a blockchain-based (Stellar) non-custodial financial application, transitioning into Cybersecurity, Governance, Risk, and Compliance (GRC).
+I translate hands-on operational experience in non-custodial FinTech into structured, plain-English GRC analysis—focusing on third-party risk, fraud coordination, KYC/KYB controls, residual risk, and escalation workflows in decentralized environments.
 
-I translate operational experience in non-custodial FinTech into structured GRC analysis, with a focus on third-party risk, fraud coordination, KYC/KYB controls, residual risk, and escalation workflows in decentralized environments.
+My background brings together three complementary angles:
+* **FinTech Operations:** 3.5+ years managing day-to-day operations, customer support, fraud coordination, KYC/KYB escalations, and third-party partner relationships in a non-custodial Stellar environment.
+* **Security & Cyber Defense:** Pursuing a degree in **Cyber Risk Management** at the National University of Defense (**UNDEF**), with an expected intermediate credential as *University Analyst in Cyber Risk Management* (mid/late 2027).
+* **Governance & Public Policy:** Degree in Political Science (University of Buenos Aires), postgraduate studies in Public Policy, and executive education at the **Harvard Kennedy School**—grounding my risk work in regulation, institutional design, and how policy translates into operational practice.
 
-My background combines three complementary angles:
-
-- **Governance and public policy** — Degree in Political Science (University of Buenos Aires) and postgraduate studies in Public Policy, plus executive education at the Harvard Kennedy School. This provides a solid foundation in regulation, institutional design, and how policy becomes operational practice.
-- **Security and cyber defense** — Currently pursuing a degree in Cyber Risk Management at the National University of Defense (UNDEF). Expected intermediate degree: *University Analyst in Cyber Risk Management* (mid or late 2027).
-- **FinTech operations** — 3.5 years managing operations, customer support, fraud coordination, KYC/KYB escalations, and third-party relationships in a non-custodial Stellar environment.
-
-I work in English at a professional level and can operate across international teams and regulatory contexts.
+I work professionally in **English** and natively in **Spanish**, operating comfortably across international teams and regulatory contexts.
 
 ## Certifications
 
@@ -27,7 +24,7 @@ I work in English at a professional level and can operate across international t
 
 ## What This Portfolio Demonstrates
 
-This portfolio covers the critical GRC and operational risk areas of a non-custodial fintech environment through six distinct case studies:
+This portfolio covers the critical GRC and operational risk areas of a non-custodial fintech environment through nine distinct case studies:
 
 * **01 | KYB & Customer Due Diligence:** Payer–account holder mismatch and source-of-funds validation.
 * **02 | Third-Party & Source of Funds:** Managing deposits originating from accounts that do not match the registered user.
