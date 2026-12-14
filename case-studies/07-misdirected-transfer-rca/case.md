@@ -1,79 +1,75 @@
-# Case Study 07 — Misdirected Transfer: Incident Investigation and Root Cause Analysis
+# Case Study 07: "The App Sent My Crypto to the Wrong Address" — Tracing a Misdirected Transfer
 
-**Category:** Operational Risk / Incident Management  
-**Environment:** Non-custodial fintech platform  
-**Case type:** Composite case based on recurring operational patterns  
-**Data:** Generalized; no customer-identifying information included
+> **TL;DR:** A user reported that their crypto went to the wrong address, raising alarms about a bug, account compromise, or phishing. Looking closely at the transaction structure showed they had used *Send by Link* instead of an external withdrawal—and typed the target address into a memo/description field—leaving the funds safely in temporary recovery rather than lost to a bug.
 
-## 1. Case Overview
+| Field | Details |
+| :--- | :--- |
+| **Domain** | Operational Risk / Incident Management |
+| **Environment** | Non-custodial fintech platform |
+| **Case Type** | Composite case based on recurring operational patterns |
+| **Privacy** | Generalized details; no customer-identifying data included |
 
-A customer reported that a cryptocurrency transfer had been sent to an incorrect external address. The customer provided a screenshot of the transaction and a blockchain explorer reference, claiming that the platform had sent the funds to a destination different from the one they had entered.
+---
 
-The incident raised several possible concerns, including transaction integrity, account compromise, phishing, product usability, and potential customer misunderstanding.
+## 1. What Happened
 
-## 2. Investigation and Analysis
+A user reached out claiming a crypto transfer went to the wrong external address, backing it up with a screenshot and a blockchain explorer link and suggesting the platform had sent the funds somewhere other than what they entered.
 
-I examined the available transaction information, customer-provided evidence, and the relevant platform functionality.
+On the surface, that could point to all sorts of nasty possibilities: a bug changing the destination, someone else messing with the account, phishing, bad UX, or a user simply misreading what happened.
 
-The investigation focused on several possible explanations:
+## 2. How I Looked at It
 
-- **Transaction integrity:** Whether the platform had modified the destination address.
-- **Customer error:** Whether the customer had selected a different transfer function than intended.
-- **Account compromise:** Whether an unauthorized party had accessed the account or claimed the funds.
-- **Fraud or phishing:** Whether suspicious activity could explain the reported discrepancy.
+Instead of jumping straight to "bug" or "hack," I checked the transaction details, the user's proof, and how the feature actually behaves.
 
-The investigation found no evidence that the platform had altered the transaction destination after signing. The transaction structure, account activity, and customer-provided evidence were consistent with the use of the platform's *Send by Link* feature rather than a conventional external withdrawal.
+I walked through four main angles:
+* **Transaction integrity:** Did the platform alter the destination address after signing?
+* **User flow / UX:** Did the user pick a different transfer option than they thought they were using?
+* **Account security:** Was there any sign of unauthorized access or an external party claiming the funds?
+* **Fraud or phishing:** Did anything point to an outside attack or scam?
 
-The address the customer intended to use had been entered in a description or memo field, not as the transaction destination.
+Once I dug into the structure of the transaction and the evidence shared, the picture clicked: nothing had been altered post-signing. The flow matched *Send by Link*, not a standard external withdrawal—and the address they wanted to send to had been typed into a description/memo field rather than set as the actual destination.
 
-## 3. Key Findings
+## 3. What I Found
 
-- The transaction was consistent with the platform's intended *Send by Link* functionality.
-- The funds were held within the platform's temporary recovery process, pending recipient claim or sender cancellation.
-- No evidence supported unauthorized access or an external claim of the funds.
-- The available evidence did not indicate transaction manipulation or a software defect.
-- The customer appears to have misunderstood the distinction between sending funds by link and withdrawing to an external wallet.
+* The transaction lined up with *Send by Link*, not an external wallet withdrawal.
+* The funds were sitting inside the platform's temporary recovery flow, waiting either for the recipient to claim them or for the sender to cancel.
+* There was no sign of unauthorized account access or anyone else claiming the funds.
+* Nothing pointed to address tampering or a software defect.
+* The user appears to have mixed up sending via link with withdrawing directly to an external address.
 
-## 4. Root Cause
+## 4. Why It Happened (Root Cause)
 
-The immediate cause was an incorrect selection and use of the transfer functionality.
+**Immediate cause:** The user selected and used a different transfer flow than intended.
 
-However, the incident also exposed a usability weakness: the interface allowed a customer intending to withdraw to an external wallet to enter an address in a field that did not determine the transaction destination.
+**Broader UX / control gap:** The interface let someone who probably meant to withdraw to an external wallet paste an address into a memo/description box that didn't control where the funds went. Even though there was already a note on screen, it wasn't enough to stop the mix-up.
 
-An explanatory message was already present in the interface, but it had not been sufficient to prevent the misunderstanding.
+## 5. Control Gaps & Friction Points
 
-## 5. Control Observations
+| Area | What Was There | Why It Fell Short |
+| :--- | :--- | :--- |
+| **Feature Clarity** | Existing explanatory text in the interface | Wasn't distinct enough to separate *Send by Link* from external withdrawals |
+| **Final Confirmation** | Standard flow before submitting | Didn't spell out clearly enough how the transaction would actually behave |
+| **Investigation & Explanation** | Technical transaction inspection | Required knowing how the transaction structure worked to explain the mix-up clearly |
 
-The existing explanatory text functioned as an informational control, but its effectiveness was limited.
+Having text on a screen isn't the same as having an **effective** control—especially when a user is moving fast and expecting a familiar flow.
 
-The incident highlighted three areas for improvement:
+## 6. How I Would Fix It
 
-- The distinction between *Send by Link* and external withdrawal was not sufficiently prominent.
-- The interface did not provide a sufficiently explicit final confirmation of the actual transaction behavior.
-- The investigation required technical knowledge of the transaction structure to explain the discrepancy to the customer.
-
-This illustrates an important operational distinction: the existence of a control does not necessarily demonstrate that it is effective.
-
-## 6. Recommendations
-
-1. Improve the explanatory text displayed before initiating a *Send by Link* transaction.
-2. Clearly state that funds are transferred immediately and remain in the temporary recovery process until claimed or cancelled.
-3. Label the memo or description field so that customers do not mistake it for a destination-address field.
-4. Introduce a confirmation step summarizing the actual transaction type and its consequences.
-5. Review customer support procedures to ensure that transaction behavior is verified before communicating a definitive explanation.
-6. Monitor similar incidents to determine whether the proposed interface changes reduce recurrence.
+* **Sharpen the *Send by Link* copy:** Make it unmistakable before sending what *Send by Link* actually does.
+* **Spell out recovery behavior:** State plainly that funds move into a temporary recovery state until claimed or cancelled.
+* **Label memo fields clearly:** Make sure description/memo fields don't look or act like a place to paste a destination wallet address.
+* **Add a clear summary step:** Show a final confirmation summarizing the exact transfer type and what happens next before submission.
+* **Check before answering:** Make sure support verifies the actual transaction behavior before giving a final explanation to the user.
+* **Watch the trend:** Track similar tickets over time to see if UI tweaks actually cut down repeat mix-ups.
 
 ## 7. Business Impact
 
-Although no evidence of a platform transaction defect or unauthorized transfer was identified, incidents of this kind can generate:
+Even when there's no bug and no unauthorized transfer, mix-ups like this still cost real time and goodwill:
+* Extra support tickets and manual digging.
+* Frustrated users who worry their funds vanished or don't trust the flow.
+* Avoidable fraud checks or engineering escalations over a UX misunderstanding.
+* Reputational drag if users walk away thinking the app mishandled their money.
 
-- Additional customer support workload.
-- Customer dissatisfaction and loss of trust.
-- Unnecessary fraud investigations and technical escalations.
-- Reputational risk if customers believe the platform has mishandled their funds.
+## 8. Bottom Line
 
-## 8. Key Takeaways
-
-This case demonstrates the importance of distinguishing between the immediate cause of an incident and the broader operational conditions that may have contributed to it.
-
-It also shows why incident investigations should separate verified evidence from assumptions, assess the effectiveness of existing controls, and avoid attributing an incident to fraud or a technical defect before the available evidence supports that conclusion.
+A scary-looking support ticket isn't automatically a security breach or a code bug. Separating hard evidence from first impressions—and checking whether an existing UI warning actually works in practice—saves teams from chasing ghosts while fixing the real friction point. Most of the time, the biggest win comes from making the interface and confirmation steps match how people *actually* read screens under pressure.
