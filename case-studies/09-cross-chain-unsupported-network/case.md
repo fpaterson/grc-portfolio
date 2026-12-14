@@ -1,164 +1,124 @@
-# Case Study 09 — Cross-Chain Withdrawal: Network Compatibility and Third-Party Dependency
+# Case Study 09: USDC Withdrawn on Base When the Destination Didn't Support It
 
-**Category:** Fintech Operations / Operational Risk / Incident Management / Third-Party Risk  
-**Environment:** Non-custodial financial application supporting cross-chain transfers  
-**Case type:** Anonymized operational incident based on a real case  
-**Status:** Closed from our side; final recovery outcome not confirmed
+> **TL;DR:** A user withdrew USDC through a cross-chain flow that confirmed on Stellar but stayed stuck showing *Pending User Transfer* in the app, while the receiving service didn't list Base as a supported USDC deposit network. Relying on a general warning and user checks—without validating network compatibility or separating transfer stages clearly—left recovery up to the user and the receiving service.
 
-## 1. Case Overview
-
-A customer initiated a USDC withdrawal through a cross-chain transfer interface, intending to deposit the funds into a third-party financial service.
-
-The source transaction was successfully confirmed on the Stellar blockchain, but the application continued to display a *Pending User Transfer* status.
-
-The investigation found that the destination service's published list of supported USDC deposit networks did not include Base, the network selected for the transfer.
-
-The interface displayed the selected destination network and instructed the customer to verify network compatibility before proceeding. However, the application did not validate the selected network against the receiving service's supported networks.
-
-The case highlighted three operational issues:
-
-- Network compatibility depended on the customer checking information provided by a third party.
-- The application status did not clearly distinguish source-chain confirmation from completion of the overall transfer.
-- Any recovery depended on the receiving service and the customer's ability to request assistance from it.
-
-The investigation did not establish whether the funds were permanently lost or eventually recovered.
-
-## 2. Investigation and Analysis
-
-The investigation focused on establishing what had happened to the transaction and identifying the limits of the application's ability to intervene.
-
-The following facts were established:
-
-1. The source transaction was successfully recorded on the Stellar blockchain.
-2. The transaction moved USDC from the originating account to an account associated with the cross-chain transfer process.
-3. The application continued to display *Pending User Transfer*.
-4. The intended receiving service's published documentation did not list Base as a supported network for USDC deposits.
-5. The customer was provided with the relevant transaction information and advised to contact the receiving service.
-
-An important distinction was made between source-chain confirmation and successful completion of the cross-chain transfer. A confirmed transaction on the source network does not establish that the destination service has received or credited the funds.
-
-The unsupported destination network was a plausible explanation for the failed credit, but the available evidence did not establish the final destination-side outcome.
-
-## 3. Key Findings
-
-**Network compatibility depended on user verification.** The interface displayed the selected network and included a warning, but it did not independently verify whether the receiving service supported that network.
-
-**The existing warning had limited preventive value.** It relied on the customer recognizing the compatibility issue and checking external documentation before confirming the withdrawal.
-
-**Application status did not provide sufficient visibility.** The source transaction was confirmed, while the application continued to show a pending status. This made it difficult to distinguish between a transaction awaiting further processing and one requiring investigation.
-
-**Recovery depended on a third party.** The company could provide transaction evidence but could not determine whether the receiving service could recover or credit the funds.
-
-## 4. Root Cause and Contributing Factors
-
-The available evidence indicated that the customer selected a destination network that was not listed among the receiving service's supported USDC deposit networks.
-
-The incident was therefore associated with a network compatibility mismatch.
-
-Contributing factors included:
-
-- No validation of the selected network against the destination service's supported networks.
-- Reliance on a generic warning and customer verification.
-- Limited visibility into the transfer's progress after source-chain confirmation.
-- Dependence on the receiving service for any potential recovery.
-
-This analysis does not establish that the application altered the transaction, that the receiving service lost the funds, or that recovery was impossible.
-
-## 5. Control Observations
-
-The incident showed that the presence of a warning does not necessarily mean the underlying risk is adequately controlled.
-
-| Control or process | Observation |
-|---|---|
-| Destination network displayed in the interface | Present. Helped inform the customer of the selected network. |
-| Instruction to verify network compatibility | Present. Relied on the customer checking external information. |
-| Receiving service's published network documentation | Available, but not integrated into the withdrawal flow. |
-| Validation against supported destination networks | Not in place. |
-| Clear distinction between source confirmation and destination completion | Insufficient. The displayed status did not make the transfer stage clear. |
-| Reconciliation of source-confirmed transfers that remained pending | No defined process was identified. |
-| Recovery escalation | The customer was given transaction information and directed to the receiving service. |
-
-The main control limitation was the reliance on user attention where a technical or procedural validation could potentially reduce the risk.
-
-## 6. Recommendations
-
-**1. Improve network compatibility checks**
-
-Where reliable destination information is available, validate the selected network against the receiving service's supported deposit networks. Where automated validation is not feasible, use a more explicit confirmation step before the withdrawal is submitted.
-
-**2. Make the warning more specific**
-
-Clearly explain that the selected network must match the receiving service's supported deposit network. A generic instruction to verify the network may not be sufficient for users unfamiliar with cross-chain transfers.
-
-**3. Improve transaction status visibility**
-
-Distinguish between source-chain confirmation, transfer processing and destination completion. The application should avoid presenting these stages as interchangeable.
-
-**4. Establish a reconciliation process**
-
-Define how to identify and review transfers that are confirmed on the source network but remain pending in the application. This could include ownership, investigation steps and escalation criteria.
-
-**5. Standardize recovery information**
-
-Create a support procedure specifying the information that should be provided to customers when a destination-side credit is not confirmed. This should include relevant transaction details and clear explanations of what the company can and cannot do.
-
-**6. Clarify third-party dependencies**
-
-Document the limits of the company's ability to intervene when the receiving service has no contractual relationship with the company and requires the account holder to submit a recovery request.
-
-## 7. Operational Workflow and Escalation
-
-A consistent response to similar incidents could follow this sequence:
-
-1. **Verify the source transaction:** confirm whether the transaction was successfully recorded on the source blockchain.
-2. **Review the transfer details:** identify the relevant destination information, network and transaction references.
-3. **Check network compatibility:** compare the selected network with the receiving service's published requirements.
-4. **Determine the application's role:** establish whether the company can provide additional information or take any action within its own systems.
-5. **Prepare the evidence:** provide the customer with the relevant transaction details and memo, where applicable.
-6. **Explain the recovery path:** direct the customer to the receiving service when the account holder must initiate the recovery request.
-7. **Document the outcome:** keep the case open for internal tracking until the company's responsibilities have been completed, while distinguishing that status from the receiving service's recovery decision.
-
-In this incident, the company did not contact the receiving service directly. The customer needed to demonstrate ownership of the destination account, and the company had no contractual relationship with that service. Its role was therefore limited to providing the transaction evidence needed for the customer's request.
-
-This approach avoided implying that the company could guarantee or directly manage recovery.
-
-## 8. Monitoring Indicators
-
-The following indicators could help identify recurring issues and assess whether improvements are working:
-
-- Number of transfers remaining pending after source-chain confirmation.
-- Average time between source confirmation and application-level completion.
-- Number of support tickets involving unsupported destination networks.
-- Percentage of pending transfers with a documented investigation outcome.
-- Number of incidents requiring customer-initiated recovery through a third party.
-
-These indicators would help distinguish isolated customer mistakes from recurring interface, monitoring or third-party dependency issues.
-
-## 9. Business Impact
-
-The incident created uncertainty for the customer and required support investigation, transaction verification and recovery guidance.
-
-Potential business impacts included:
-
-- Increased support workload.
-- Delays and uncertainty around access to funds.
-- Customer dissatisfaction and reduced confidence in the withdrawal process.
-- Reputational risk if customers perceived the application as having lost or mishandled their funds.
-- Limited ability to resolve the issue directly because recovery depended on an external service.
-
-The final recovery outcome was not confirmed, so the incident should not be described as a confirmed permanent loss of funds.
-
-## 10. Key Takeaways
-
-- A successful blockchain transaction does not necessarily mean that a cross-chain transfer has been completed.
-- Warnings are useful, but they should not be the only preventive measure when compatibility can potentially be validated.
-- Application statuses should reflect the actual stage of a transaction and provide enough information to support investigation.
-- Third-party dependencies should be considered when defining customer support responsibilities and recovery procedures.
-- Operational investigations should distinguish confirmed facts from plausible explanations and unverified outcomes.
-
-**Professional relevance:** This case demonstrates experience in transaction investigation, operational risk analysis, control effectiveness assessment, incident handling and third-party dependency management.
+| Field | Details |
+| :--- | :--- |
+| **Domain** | Fintech Operations / Operational Risk / Incident Management / Third-Party Risk |
+| **Environment** | Non-custodial financial app with cross-chain transfers (Stellar → external service) |
+| **Case Type** | Anonymized operational incident based on a real case |
+| **Status** | Closed from our side; final recovery outcome not confirmed |
 
 ---
 
-*Confidentiality note: This case study has been anonymized for portfolio purposes. Customer identifiers, wallet addresses, transaction hashes, internal reference numbers and provider-specific operational details have been excluded. It should be published only if permitted by applicable workplace confidentiality requirements.*
+## 1. What Happened
 
+A user kicked off a USDC withdrawal through a cross-chain interface to send funds to an outside financial service.
+
+On Stellar, the source transaction went through and confirmed fine. Inside our app, though, the status stayed stuck on *Pending User Transfer*.
+
+Digging into the destination service's published deposit rules turned up the mismatch: Base—the network picked for the transfer—wasn't listed among its supported USDC deposit networks. The screen showed the chosen network and told the user to double-check compatibility before submitting, but the app didn't actually validate the network against the receiving service's supported list.
+
+Three practical problems stood out right away:
+* Network compatibility leaned on the user checking outside info on their own.
+* The app status didn't clearly separate "confirmed on the source chain" from "done end-to-end."
+* Any chance of getting the funds credited or recovered depended on the receiving service and the user asking them for help.
+
+Whether the funds eventually got recovered or stayed stuck permanently wasn't confirmed in the investigation.
+
+## 2. How I Looked at It
+
+When a transfer looks confirmed on-chain yet still shows pending in the app, the first job is separating hard facts from guesses and figuring out where our reach ends.
+
+Here is what we established:
+1. The source transaction confirmed on the Stellar blockchain.
+2. USDC moved from the originating account into an account tied to the cross-chain transfer flow.
+3. The app kept showing *Pending User Transfer*.
+4. The receiving service's published docs didn't list Base as a supported USDC deposit network.
+5. We gave the user the transaction details and pointed them to contact the receiving service.
+
+**Key distinction:** A confirmed transaction on the source chain proves the first hop happened—it does **not** prove the destination service received or credited the money. An unsupported network is a plausible reason the credit didn't land, not a confirmed final outcome on the receiving side.
+
+## 3. What I Found
+
+* **User-dependent compatibility:** The UI displayed the selected network and a warning, but didn't check whether the receiving service actually supported it.
+* **Weak warning effect:** A generic nudge to verify compatibility didn't stop a user from picking a network the destination didn't support.
+* **Murky status visibility:** Showing *Pending User Transfer* after source-chain confirmation made it harder to tell a normal in-flight step apart from a transfer needing attention.
+* **Third-party recovery path:** We could hand over clean transaction proof, but couldn't control or confirm whether the receiving service would credit or recover the funds.
+
+## 4. Why It Happened (Root Cause)
+
+The immediate trigger was a network mismatch: the user picked a destination network (Base) that wasn't on the receiving service's supported USDC deposit list.
+
+What contributed to it:
+1. **No compatibility check:** The flow didn't validate the chosen network against supported destination networks.
+2. **Over-reliance on warnings:** A general prompt put the burden on the user rather than building a stronger guard into the flow.
+3. **Unclear post-confirmation status:** Visibility after source-chain confirmation didn't make the exact stage obvious.
+4. **External recovery dependence:** Recovery sat with the receiving service, outside our direct control.
+
+None of this shows the app altered the transaction, that the receiving service lost the money, or that recovery was impossible—it points to a compatibility and visibility gap.
+
+## 5. Control Gaps & Friction Points
+
+| Control or Step | What Was Happening | Takeaway |
+| :--- | :--- | :--- |
+| **Selected Network in UI** | Shown to the user | Helps visibility, but doesn't prevent a wrong network choice by itself |
+| **Compatibility Warning** | Asked user to verify network compatibility | Easy to skim past when moving fast |
+| **Destination Network Docs** | Published externally, not wired into the withdrawal flow | Left compatibility up to manual user checking |
+| **Network Validation** | Not in place | Missed a preventable mismatch before submission |
+| **Status Stages** | *Pending User Transfer* remained after source confirmation | Blurred source confirmation vs. overall transfer completion |
+| **Pending Reconciliation** | No defined process identified for source-confirmed pending items | Harder to catch and review stuck/unconfirmed flows systematically |
+| **Recovery Handoff** | Gave user tx details to take to the receiving service | Matched non-custodial/external limits without promising an outcome |
+
+Showing a warning isn't the same as controlling the risk when a clearer check or confirmation step can reduce the slip-up.
+
+## 6. How I Would Fix It
+
+* **Check compatibility where possible:** Validate the selected network against supported deposit networks when reliable data exists—or add a clearer confirmation step before submitting when automated checks aren't possible.
+* **Make warnings concrete:** Say clearly that the chosen network must match what the receiving service supports for that asset, instead of a vague reminder to verify the network.
+* **Show real transfer stages:** Separate source-chain confirmation, cross-chain processing, and destination completion so statuses aren't treated as interchangeable.
+* **Add a reconciliation check:** Define how to spot and review transfers that confirmed on the source chain but stayed pending in the app, including who owns it and when to escalate.
+* **Standardize recovery handoffs:** Give support a clear checklist of transaction details to share and plain language on what we can and can't do.
+* **Document third-party limits:** Spell out what happens when we have no contract with the receiving service and the account holder has to file the recovery request directly.
+
+## 7. Practical Workflow for Unsupported-Network Withdrawals
+
+1. **Check the source chain:** Confirm the transaction is recorded on the source blockchain.
+2. **Pull transfer details:** Gather the destination details, selected network, and transaction references.
+3. **Compare network support:** Check the chosen network against the receiving service's published requirements.
+4. **Scope our role:** Clarify what info we can share and what sits outside our systems.
+5. **Share clean proof:** Give the user the relevant transaction details (and memo, if applicable).
+6. **Point to the right recovery path:** Direct the user to the receiving service when the account holder needs to request recovery directly.
+7. **Track and close cleanly:** Keep internal tracking clear on what our team finished versus what depends on the receiving service.
+
+Because we didn't have a contractual relationship with the receiving service—and the user needed to prove ownership of their destination account—our role stayed focused on giving accurate transaction evidence rather than promising or running a recovery we couldn't control.
+
+## 8. Metrics to Track If It's Working
+
+To see if interface copy, status clarity, and reconciliation cut down repeat headaches, I would track:
+* **Stuck-pending count:** Transfers still pending in the app after source-chain confirmation.
+* **Stage-to-completion time:** Average time from source confirmation to app-level completion.
+* **Unsupported-network tickets:** How often users run into destination network mismatches.
+* **Documented review rate:** % of source-confirmed pending transfers with a recorded investigation outcome.
+* **User-led recovery cases:** Incidents requiring the user to ask a third party for recovery.
+
+## 9. Business Impact
+
+Even when final recovery isn't confirmed, incidents like this create real drag:
+* Extra support time verifying hashes, checking docs, and guiding users.
+* Stress and uncertainty for users waiting to see where their funds are.
+* Lower confidence in withdrawals if the flow feels confusing or opaque.
+* Reputational risk if users blame the app for a mismatch or think their funds vanished.
+* Limited direct leverage to fix the credit once funds land on an unsupported path.
+
+Since final recovery wasn't confirmed, this shouldn't be framed as a confirmed permanent loss—just an unresolved recovery outcome at closure.
+
+## 10. Bottom Line
+
+A confirmed blockchain transaction doesn't automatically mean a cross-chain transfer finished where the user expected. Warnings help, but they shouldn't carry the whole load when better validation, clearer transfer stages, and honest recovery expectations can prevent confusion. Most of all, separating confirmed facts from unverified outcomes keeps investigations sharp and credible.
+
+* **What this shows:** Transaction tracing, operational risk analysis, checking whether controls actually work in practice, incident handling, and managing third-party boundaries.
+
+---
+
+*Confidentiality note: Anonymized for portfolio use—customer IDs, wallet addresses, transaction hashes, internal IDs, and provider-specific details are left out. Publish only if allowed by applicable workplace confidentiality rules.*
