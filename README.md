@@ -36,13 +36,6 @@ This portfolio covers the critical GRC and operational risk areas of a non-custo
 * **08 | Sanctions & Geoblocking:** Handling international sanctions enforcement by third-party providers, error triage, and UX compliance messaging.
 * **09 | Cross-Chain Operations:** Managing unsupported network routing and preventing user error in cross-chain transfers.
 
-## Frameworks & Standards Referenced
-
-- NIST Cybersecurity Framework (CSF)
-- ISO/IEC 27001 (Access Control, Identity Management, Supplier Relationships)
-- FATF Recommendations (10, 20, 24)
-- Data protection principles (privacy, minimization, secure transmission)
-
 ## Case Studies
 
 | # | Case Study | Focus Area | Core Takeaway |
