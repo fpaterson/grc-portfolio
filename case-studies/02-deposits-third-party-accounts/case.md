@@ -1,127 +1,103 @@
-# Case Study 02 — Deposits from Third-Party Accounts: Operational Handling and Third-Party Risk
+# Case Study 02: Deposits from Third-Party Bank Accounts (And When You Don't Control the Outcome)
 
-**Category:** Fintech Operations / Third-Party Risk / Compliance Operations  
-**Environment:** Non-custodial payments application using the Stellar network  
-**Case type:** Composite case based on recurring operational patterns  
-**Data:** Generalized; no customer-identifying information included
+> **TL;DR:** Users funded their accounts from bank accounts belonging to someone else. Because we relied on regulated third-party providers (*anchors*) for fiat rails, our team couldn't just hit "refund" or reassign the money—we had to collect proof, escalate, and manage customer frustration while waiting on the partner's call.
 
-## 1. Case Overview
+| Field | Details |
+| :--- | :--- |
+| **Domain** | Fintech Operations / Third-Party Risk / Compliance Ops |
+| **Environment** | Non-custodial payments app on Stellar + regulated fiat partners (*anchors*) |
+| **Case Type** | Composite case based on recurring operational patterns |
+| **Privacy** | Fully anonymized; no customer-identifying data included |
 
-A non-custodial payments application built on the Stellar network allowed users to fund their accounts through regulated third-party providers (anchors).
+---
 
-A recurring operational issue involved deposits originating from bank accounts that did not belong to the registered platform user.
+## 1. What Happened
 
-These situations required additional investigation because the person initiating the bank transfer was different from the customer registered on the application.
+Our non-custodial payments app ran on the Stellar network and used regulated third-party providers (*anchors*) to let users move money in and out of fiat.
 
-The support team could not independently decide how the funds should be returned or credited. The relevant anchor was responsible for reviewing the deposit and determining the appropriate resolution under its own procedures.
+A recurring headache was deposits coming from bank accounts that didn't belong to the registered app user—for example, a friend, relative, or third party sending the bank transfer on their behalf.
 
-## 2. Investigation and Analysis
+That immediately created a compliance and operational problem: the person who initiated the bank payment wasn't the customer we had on file. Even worse, our support team couldn't unilaterally decide whether to return or credit the money. Only the anchor had the authority—and the banking rails—to review the deposit and decide what happened next under its own rules.
 
-When a third-party deposit was reported or identified, I handled the case by gathering the available transaction evidence and coordinating with the relevant anchor.
+## 2. How I Looked at It
 
-The main questions were:
+Whenever a third-party deposit was flagged or reported by a user, my job was to gather clean evidence and hand the anchor everything it needed to make a call.
 
-- Did the deposit originate from a bank account belonging to someone other than the registered user?
-- Could the customer provide evidence confirming the deposit?
-- Was the original sender identifiable from the available documentation?
-- What options did the anchor offer to resolve the situation?
-- What could the application communicate or do without exceeding its operational authority?
+I worked through five practical questions:
+* Did the money actually come from someone else's bank account, rather than the registered user's?
+* Could the user give us clear proof of the transfer?
+* Could we identify who actually sent the money from the documents provided?
+* What resolution paths did that specific anchor allow?
+* What could our team say or do without overstepping our operational authority?
 
-The investigation and escalation process focused on establishing the facts and providing the anchor with the information required for its review.
+**One key principle:** A deposit from a third party isn't automatic proof of fraud or money laundering—it's a discrepancy that needs clarification and documented review.
 
-A third-party deposit was treated as an issue requiring clarification and review, rather than automatic evidence of fraud or illicit activity.
+## 3. What I Found
 
-## 3. Key Findings
+* Bank transfers regularly arrived from accounts that didn't match the registered app user.
+* Our app depended completely on the anchor to review the funds and decide their fate.
+* Support had to chase the user for proof of payment (like a transfer receipt or relevant bank statement snippet) before escalating.
+* Depending on the anchor's policy, the outcome was usually either returning the funds to the sending account (sometimes minus processing fees) or asking the actual sender to open their own account on the app.
+* We had zero ability to force an anchor to pick one outcome over another.
 
-- Deposits could originate from bank accounts that did not match the registered platform user.
-- The application depended on the relevant anchor to review the deposit and determine its disposition.
-- The support team requested deposit confirmation, such as a receipt or relevant bank statement excerpt.
-- The case was documented and escalated with the available evidence.
-- Depending on the anchor's procedures, possible outcomes included returning the funds to the originating account, potentially minus processing fees, or requesting that the original sender open an account with the application.
-- The application could not independently force the anchor to adopt a particular resolution.
+## 4. Why This Kept Happening (Root Cause)
 
-## 4. Root Cause and Contributing Factors
+The surface issue was a name mismatch between the app user and the bank sender. The deeper problem was **structural dependency**: our team owned the customer relationship, while an external partner owned the fiat rails and the final decision.
 
-The immediate issue was a mismatch between the registered customer and the bank account from which the deposit originated.
+Four things fueled the friction:
+1. **Open-ended deposit instructions:** Nothing stopped users from having someone else send a bank transfer to fund their account.
+2. **Limited visibility:** Because fiat movement happened on the anchor's side, our internal view of the payment flow was partial.
+3. **Partner bottlenecks:** Resolution speed depended entirely on each anchor's internal queue and compliance rules.
+4. **No unilateral fix:** We could investigate and document the case, but we couldn't freeze, reroute, or refund the money ourselves.
 
-The broader operational challenge came from the division of responsibilities between the application and its regulated payment partners.
+## 5. Control Gaps & Friction Points
 
-Several factors contributed:
+| Area | Current Limitation | Operational Consequence |
+| :--- | :--- | :--- |
+| **Detection** | Reliance on manual reviews or user reports rather than consistent automated flags | Mismatches surfaced late, often when a user asked where their money was |
+| **Evidence Gathering** | Support depended on users sending readable receipts or bank excerpts | Back-and-forth emails slowed down escalation |
+| **Partner Coordination** | Different anchors had different rules and turnaround times | Similar incidents took wildly different times to close |
+| **Resolution Authority** | The app couldn't independently return or credit disputed funds | Users blamed our app for delays we couldn't directly control |
 
-- The deposit process allowed funds to originate from accounts held by third parties.
-- The application had limited visibility and authority over the fiat payment process.
-- Resolution depended on the anchor's internal procedures and response times.
-- The application could coordinate the investigation but could not independently return, freeze, or reassign the funds.
-- The outcome and timing could vary depending on the partner involved.
+## 6. How I Would Fix It
 
-This was therefore not simply a customer support issue. It was also a dependency on an external provider for the resolution of an operational incident.
+* **Warn users before they send:** Add a clear, plain-language notice in the deposit flow stating that funds must come from a bank account in the user's own name (where required by the partner).
+* **Standardize evidence collection:** Give support a simple checklist so they ask for the exact receipt/statement details upfront instead of chasing documents in pieces.
+* **Use one clean escalation template:** Send anchors a structured packet every time (transaction ID, user profile, sender proof, and specific action requested).
+* **Set follow-up rhythms:** Establish a fixed follow-up schedule per anchor so tickets don't sit idle in someone else's queue.
+* **Push for partner SLAs:** Where commercially feasible, agree on target response times and clear escalation contacts with each anchor.
+* **Write down the split of duties:** Document exactly what our team owns versus what each anchor owns when third-party funds land.
 
-## 5. Control Observations
+## 7. Practical Workflow for Handling Third-Party Deposits
 
-The existing process relied on documentation, manual review, and escalation to the relevant anchor.
+1. **Spot it:** Flag the incoming deposit or log the user report showing a third-party sender.
+2. **Collect proof:** Ask the user for a transfer receipt or relevant bank statement excerpt.
+3. **Log the case:** Record all transaction details and attachments in the internal ticketing system.
+4. **Escalate:** Send the complete evidence packet to the relevant anchor for review.
+5. **Set expectations:** Let the user know clearly that the anchor controls the available resolution and that our team cannot manually reverse or credit the funds.
+6. **Follow up:** Track the open ticket on a set cadence until the anchor confirms its decision.
+7. **Close out:** Communicate the final outcome to the user and document the resolution.
 
-These measures supported case handling, but they did not eliminate the underlying dependency on the third party.
+## 8. Metrics to Track If It's Working
 
-The main control limitations were:
-
-- **Detection:** The process could identify mismatches when they were reported or reviewed, but the original case material did not establish that automated detection was consistently available.
-- **Evidence collection:** Support depended on customers providing deposit confirmations.
-- **Third-party coordination:** The application relied on the anchor's procedures and response times.
-- **Resolution authority:** The application had no independent ability to determine the final disposition of the funds.
-- **Process consistency:** Without clearly defined response expectations and follow-up procedures, similar cases could take different amounts of time to resolve.
-
-## 6. Recommendations
-
-1. Clearly communicate during the deposit process that funds should originate from a bank account matching the registered customer, where required by the relevant provider's rules.
-2. Introduce a standardized checklist for collecting deposit confirmations and other relevant evidence.
-3. Establish a consistent escalation template containing the transaction details, customer information, supporting documentation, and requested clarification.
-4. Define an agreed follow-up cadence with each anchor.
-5. Where commercially and contractually feasible, establish response-time expectations and escalation contacts with partners.
-6. Document the responsibilities of the application and each anchor in the handling of third-party deposits.
-7. Track recurring cases to identify whether additional preventive measures or changes to the deposit flow are justified.
-
-## 7. Operational Workflow
-
-The handling process can be summarized as follows:
-
-1. **Identification:** Detect or receive a report of a deposit originating from a third-party bank account.
-2. **Evidence collection:** Request a deposit receipt or relevant bank statement excerpt from the user.
-3. **Documentation:** Record the incident and supporting information in the internal ticketing system.
-4. **Escalation:** Forward the available evidence to the relevant anchor for review.
-5. **Customer communication:** Explain that the anchor determines the available resolution and that the application cannot independently reverse or reassign the funds.
-6. **Follow-up:** Monitor the case until the anchor communicates its decision.
-7. **Closure:** Inform the user of the outcome and document the resolution.
-
-## 8. Monitoring Indicators
-
-The following indicators could help assess the effectiveness of the process:
-
-- Percentage of deposits identified as originating from third-party accounts.
-- Average time between case escalation and anchor response.
-- Average time from initial detection to final resolution.
-- Distribution of outcomes, such as refunds or account creation by the original sender.
-- Number of repeated third-party deposit incidents.
-- Percentage of cases with complete supporting documentation at the time of escalation.
-
-These indicators would help identify recurring patterns, measure operational workload, and evaluate the reliability of partner coordination.
+To keep tabs on both internal efficiency and partner reliability, I would track:
+* **Third-party deposit rate:** % of total deposits flagged as coming from non-user bank accounts.
+* **Partner response time:** Average time from escalation to the anchor's first actionable reply.
+* **End-to-end resolution time:** Average days from initial detection to final closure.
+* **Outcome breakdown:** % refunded vs. % resolved by onboarding the actual sender.
+* **First-time packet completeness:** % of escalations sent to anchors with all required proof on the first try.
 
 ## 9. Business Impact
 
-Poorly managed third-party deposits can create several operational and business consequences:
+When third-party deposits aren't tightly managed, the fallout hits several fronts:
+* Heavy manual workload for support and ops teams chasing receipts and status updates.
+* Slower resolution of stuck-funds tickets, leading to frustrated users.
+* Reputational friction when users feel stuck between the app and a partner they never interacted with directly.
+* Potential compliance exposure if the true source of funds isn't properly documented before funds move.
 
-- Additional support workload and manual documentation.
-- Delays in resolving customer complaints.
-- Customer dissatisfaction when the application cannot directly determine the outcome.
-- Dependence on external providers for the resolution of funds-related incidents.
-- Potential compliance and reputational exposure if the origin of funds cannot be adequately clarified.
-- Inconsistent customer experiences when partner response times and procedures differ.
+## 10. Bottom Line
 
-## 10. Key Takeaways
+In non-custodial fintech, third-party risk isn't just about vendor contracts—it shows up every day when real money gets stuck between two companies' rules. You may not control the partner's final decision, but you *do* control how fast you gather clean evidence, how clearly you manage the user's expectations, and how tightly you track partner follow-ups. Standardizing that handoff turns an unpredictable support headache into a manageable, auditable process.
 
-This case illustrates how third-party dependencies can affect operational risk in non-custodial financial services.
-
-The application may be responsible for documenting incidents, collecting evidence, communicating with customers, and coordinating escalations, while the final decision remains with the regulated provider.
-
-It also highlights the importance of defining responsibilities before an incident occurs. Clear escalation procedures, consistent documentation, and measurable partner response times can make an otherwise reactive process more predictable and manageable.
 
 
