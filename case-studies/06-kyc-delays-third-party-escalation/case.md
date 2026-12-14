@@ -1,146 +1,111 @@
-# Case Study 06 — Stuck KYC Verifications: Third-Party Dependencies and Escalation Management
+# Case Study 06: Stuck KYC Checks (When Onboarding Depends on a Third Party)
 
-**Category:** Fintech Operations / Compliance Operations / Third-Party Risk  
-**Environment:** Non-custodial financial application using regulated third-party providers (anchors) for KYC verification  
-**Case type:** Composite case based on recurring operational patterns. Details have been generalized to protect customers and business partners.
+> **TL;DR:** Regulated partners (*anchors*) handled KYC decisions, while our team owned the customer relationship when verifications got stuck. Because different partners used different channels—email, shared chats, or both—fragmented tracking, manual follow-ups, and unnecessary personal data exposure made delays harder to manage than they needed to be.
 
-## 1. Case Overview
-
-The application relied on regulated third-party providers, commonly referred to as anchors, to perform customer identity verification (KYC).
-
-When a user's verification became stuck or remained pending, the customer contacted the application's support team for assistance.
-
-However, support agents could not independently approve or reject verification requests. Those decisions belonged to the relevant provider.
-
-The internal team's role was therefore to register the issue, forward it to the responsible provider, follow up on the request, and communicate the outcome to the customer.
-
-This created an operational dependency: the application was responsible for the customer experience, but the resolution of a critical onboarding step depended on an external organization.
-
-## 2. Investigation and Analysis
-
-The review focused on how stuck verification cases were handled and where the process could become unreliable.
-
-The main steps were:
-
-1. The customer reported a verification issue to support.
-2. The case was registered in an internal ticket.
-3. The request was forwarded to the provider responsible for the verification.
-4. Support followed up until the provider responded.
-5. The customer was informed of the outcome.
-
-The escalation process varied by provider. Some accepted requests by email, others through shared chat channels, and some used both.
-
-This lack of a uniform communication process created several operational challenges.
-
-The analysis focused on three areas:
-
-- **Process reliability:** Whether requests were consistently registered, forwarded, and followed up.
-- **Information handling:** Whether personal data was being shared through appropriate channels and limited to what the provider needed.
-- **Third-party dependency:** Whether delays and unclear escalation paths could prevent the application from resolving customer issues in a timely manner.
-
-## 3. Key Findings
-
-The process revealed several weaknesses that could affect both operational efficiency and customer trust.
-
-**Third-party dependency:** The application could not directly resolve pending KYC decisions. The time required to complete verification depended on the provider's response and internal procedures.
-
-**Fragmented communication channels:** Different providers used different communication methods. This made the process less consistent and increased dependence on individual agents knowing how each relationship worked.
-
-**Limited traceability:** If an email or chat exchange was not properly reflected in the internal ticket, the application could lack a complete record of what had been requested, when it had been sent, and what the provider had answered.
-
-**Personal data exposure:** Identity-related information could be transmitted through multiple communication channels. This increased the importance of controlling what information was shared and who could access it.
-
-**Customer experience impact:** Users could remain unable to access the service while waiting for a third party, even when the internal team had already escalated the issue.
-
-## 4. Root Cause and Contributing Factors
-
-**Primary operational issue:** The KYC escalation process depended on external providers and lacked a single, consistently documented communication and follow-up workflow.
-
-Contributing factors included:
-
-- Verification decisions were outside the application's direct control.
-- Providers used different channels to receive and process requests.
-- Internal ticket records did not necessarily capture every external communication.
-- Follow-up depended partly on manual coordination.
-- The process required support agents to understand the procedures of each provider.
-- Personal data could pass through email and shared chat environments with different access and recordkeeping characteristics.
-
-The issue was therefore not simply that some KYC cases took too long. It was that the process for managing and tracking those delays was fragmented.
-
-## 5. Control Observations
-
-The existing workflow included an important basic control: registering reported issues in an internal ticket before escalating them.
-
-However, several limitations remained.
-
-- **Inconsistent communication:** There was no single escalation channel applicable to every provider.
-- **Incomplete records:** External communications were not necessarily reflected in the internal ticket.
-- **Data minimization:** Forwarding entire customer messages could expose more personal information than the provider needed.
-- **Manual follow-up:** The process depended on agents remembering when and how to chase pending requests.
-- **Unclear escalation thresholds:** Without defined follow-up intervals, cases could remain pending without a consistent escalation trigger.
-
-These observations point to process-control weaknesses rather than evidence that providers were mishandling customer data or deliberately delaying verification.
-
-## 6. Recommendations
-
-The following improvements could make the process more reliable and easier to monitor:
-
-1. **Maintain one internal record per case:** Every external request, follow-up, and provider response should be reflected in the corresponding ticket, regardless of the communication channel used.
-2. **Standardize escalation requests:** Use a consistent template containing the information required to identify and investigate the case, avoiding unnecessary personal data.
-3. **Use appropriate communication channels:** Prefer controlled channels offered by each provider over informal alternatives, where available and appropriate.
-4. **Define follow-up intervals:** Establish internal thresholds for following up on unanswered requests and escalating persistent delays.
-5. **Clarify responsibilities:** Document who is responsible for sending requests, monitoring pending cases, escalating delays, and communicating updates to customers.
-6. **Improve customer communication:** Explain that the provider is responsible for the verification decision and avoid promising resolution times that the application cannot control.
-7. **Monitor recurring delays:** Identify patterns by provider and issue type so that repeated problems can be raised at the relationship-management level rather than treated only as isolated support tickets.
-
-These are proposed improvements, not controls claimed to have been implemented.
-
-## 7. Operational Workflow and Escalation
-
-A standardized workflow could follow these steps:
-
-1. **Case registration:** Open an internal ticket when a customer reports a stuck verification.
-2. **Initial review:** Identify the provider responsible and collect the information needed to investigate the issue.
-3. **Data minimization:** Prepare a concise escalation request containing only the information required by the provider.
-4. **External escalation:** Send the request through the provider's designated communication channel.
-5. **Recordkeeping:** Document the date, channel, information shared, and relevant contact in the internal ticket.
-6. **Follow-up:** If no response is received within the defined interval, follow up through the appropriate channel.
-7. **Further escalation:** If the case remains unresolved, refer it to the designated secondary contact or relationship owner.
-8. **Customer update and closure:** Communicate the provider's response to the customer and record the outcome.
-
-The application should distinguish between cases awaiting an external decision and cases delayed by an internal failure to escalate or follow up.
-
-## 8. Monitoring Indicators
-
-The process could be monitored through the following indicators:
-
-- Average time from customer report to case resolution, by provider.
-- Number and percentage of cases requiring a second follow-up.
-- Most common reasons for delayed or stuck verifications.
-- Percentage of external communications recorded in the corresponding internal ticket.
-- Number of cases escalated to a secondary contact.
-- Number of cases remaining unresolved beyond the internal follow-up threshold.
-
-These indicators would help distinguish provider-related delays from weaknesses in the application's own escalation process.
-
-## 9. Business Impact
-
-KYC verification is a critical step in customer onboarding. When a case remains pending, the customer may be unable to access the service or complete a financial operation.
-
-Although the application cannot control the provider's final decision, it remains responsible for managing the customer-facing process.
-
-Poor escalation practices can increase resolution times, create inconsistent customer experiences, and weaken the application's ability to demonstrate what actions were taken.
-
-The handling of personal data also creates an additional operational concern. Fragmented communication channels can make it harder to maintain consistent records and control information sharing.
-
-## 10. Key Takeaways
-
-- Outsourcing KYC verification does not eliminate the application's responsibility to manage the operational process around it.
-- Third-party dependencies should be supported by clear escalation paths, documented responsibilities, and consistent follow-up.
-- A ticketing system is only useful as a control when external communications and decisions are reflected in the record.
-- Personal data should be minimized and handled carefully, including when communicating through informal channels.
-- Monitoring delays by provider helps identify recurring problems that individual ticket resolution alone may not reveal.
+| Field | Details |
+| :--- | :--- |
+| **Domain** | Fintech Operations / Compliance Operations / Third-Party Risk |
+| **Environment** | Non-custodial financial app + regulated KYC partners (*anchors*) |
+| **Case Type** | Composite case based on recurring operational patterns |
+| **Privacy** | Generalized details; no customer-identifying data or partner secrets included |
 
 ---
 
-*This case study is based on operational experience and retrospective analysis. It is not a formal audit or compliance assessment. Recommendations describe potential improvements and do not imply that they have been implemented.*
+## 1. What Happened
+
+Our app relied on regulated third-party providers (*anchors*) to run customer identity checks (KYC).
+
+Whenever a user's verification got stuck or sat pending, they came straight to our support team for help. The catch was simple: support couldn't approve or reject KYC applications—those decisions belonged entirely to the provider.
+
+Our job was to log the ticket, pass it to the right provider, follow up until they replied, and update the user. That created an everyday operational tension: we owned the user's frustration, while an external company controlled the clock on getting them onboarded.
+
+## 2. How I Looked at It
+
+Escalations didn't follow one clean playbook across partners—some took requests by email, others via shared chat channels, and some used both.
+
+To see where the workflow could break down, I looked at three practical questions:
+* **Reliability:** Were stuck cases consistently logged, sent out, and followed up on?
+* **Data handling:** Was personal info going over appropriate channels—and limited to what the provider actually needed?
+* **Partner bottlenecks:** Could slow replies or fuzzy escalation paths leave users stranded without clear visibility?
+
+## 3. What I Found
+
+* **No unilateral fix:** Our team couldn't push a pending KYC through; turnaround depended on the partner's queue and rules.
+* **Channel sprawl:** Because each provider preferred different tools (email vs. shared chat), consistency leaned heavily on individual agents remembering how each partner worked.
+* **Audit-trail gaps:** If an email or chat ping wasn't copied back into the internal ticket, we lost a clear record of what was asked, when it went out, and what the partner replied.
+* **Extra data exposure:** Forwarding raw user messages across emails and shared chats risked sharing more personal details than necessary.
+* **User friction:** Users stayed locked out of the product waiting on a third party, even after our team had already escalated their case.
+
+## 4. Why This Kept Happening (Root Cause)
+
+**Core problem:** KYC escalations depended on external partners, yet we didn't have one unified, consistently documented way to send, track, and chase those requests.
+
+What drove the mess:
+1. **External decision-making:** Verification approvals sat outside our direct control.
+2. **Mixed communication channels:** Different providers took escalations through different tools.
+3. **Disconnected records:** Internal tickets didn't always capture every outside message or reply.
+4. **Manual chasing:** Follow-ups leaned on agents remembering when to ping partners again.
+5. **Tribal knowledge:** Agents had to keep each provider's quirks in their heads.
+6. **Broad data sharing:** Identity details moved across email and shared chat spaces with different access and logging habits.
+
+The issue wasn't just that some KYC checks ran slow—it was that our system for tracking and managing those delays was scattered.
+
+## 5. Control Gaps & Friction Points
+
+| Area | What Was Happening | Risk / Operational Cost |
+| :--- | :--- | :--- |
+| **Escalation Channels** | Mix of email and shared chats depending on the partner | Inconsistent handoffs and heavy reliance on agent memory |
+| **Ticket Trail** | External pings and replies weren't always logged in the ticket | Hard to prove when we escalated or why a case stalled |
+| **Data Minimization** | Forwarding full user threads instead of a stripped-down summary | Exposes more personal info than the partner needs to investigate |
+| **Follow-Up Cadence** | Manual reminders with no fixed wait thresholds | Tickets could sit idle too long before getting nudged or escalated |
+
+These point to internal workflow gaps—not evidence that providers were mishandling data or stalling verifications on purpose.
+
+## 6. How I Would Fix It
+
+* **Keep one source of truth:** Log every outbound request, follow-up, and partner reply inside the internal ticket—no matter which channel was used.
+* **Use a lean escalation template:** Send a standard summary with only the identifiers needed to investigate, instead of forwarding full customer messages.
+* **Stick to approved channels:** Use each provider's most structured, controlled channel rather than ad-hoc messages whenever possible.
+* **Set clear follow-up clocks:** Define standard wait times for a first nudge, a second follow-up, and escalation to a secondary contact.
+* **Spell out ownership:** Document who sends escalations, who watches pending queues, who escalates overdue cases, and who updates the user.
+* **Set honest expectations with users:** Explain clearly that the partner makes the KYC call, without promising turnaround times we don't control.
+* **Track delays by partner:** Group recurring snags by provider and issue type so chronic bottlenecks get raised at the partner-management level, not just fought ticket by ticket.
+
+*(These are proposed improvements from reviewing the workflow, not claims that every control was already live.)*
+
+## 7. Practical Workflow for Stuck KYC Cases
+
+1. **Open the ticket:** Log the user's stuck-KYC report internally right away.
+2. **Check the basics:** Identify the responsible provider and gather the minimum info needed to look into the case.
+3. **Trim the data:** Put together a concise escalation note with only what the partner needs—no extra personal clutter.
+4. **Send via the right channel:** Escalate through that provider's designated channel.
+5. **Log the handoff:** Record the date, channel, details shared, and contact point inside the ticket.
+6. **Chase on schedule:** If there's no reply within the target window, send a follow-up through the same channel.
+7. **Escalate persistent delays:** If it stays stuck, bump it to the backup contact or partner relationship owner.
+8. **Update and close:** Share the partner's outcome with the user and document the resolution.
+
+Always separate cases waiting on an external decision from cases delayed because *we* didn't escalate or follow up on time.
+
+## 8. Metrics to Track If It's Working
+
+To tell partner bottlenecks apart from internal follow-up gaps, I would track:
+* **End-to-end resolution time by provider:** Average time from user report to final KYC outcome.
+* **Second-nudge rate:** Number and % of cases needing more than one follow-up.
+* **Top delay drivers:** Most common reasons verifications get stuck.
+* **Ticket completeness rate:** % of external escalations and replies actually logged back in the ticket.
+* **Secondary escalations:** How often cases have to be bumped to backup partner contacts.
+* **SLA breaches:** Cases sitting open past our internal follow-up threshold.
+
+## 9. Business Impact
+
+KYC is the front door to the product—when it stalls, users can't onboard or move money. Even when an external partner owns the final approval, users judge *our* app by how clearly and reliably we handle the wait.
+
+Scattered escalations drag out resolution times, create uneven support experiences, and make it harder to prove what steps our team took—while passing personal data across informal channels adds avoidable privacy risk.
+
+## 10. Bottom Line
+
+Outsourcing KYC doesn't outsource your operational responsibility around it. When a critical onboarding step sits with a third party, you need clean escalation lanes, minimal data sharing, and a ticket trail that captures every external ping. Tracking delays by provider turns reactive ticket-chasing into real vendor accountability.
+
+---
+
+*Note: This case study reflects operational experience and retrospective analysis, not a formal audit or compliance assessment. Recommendations describe potential improvements and do not imply that they have been implemented.*
