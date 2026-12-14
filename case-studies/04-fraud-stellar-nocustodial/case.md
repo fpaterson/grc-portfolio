@@ -1,137 +1,112 @@
-# Case Study 04 — Fraud Coordination in a Non-Custodial Environment
+# Case Study 04: Tracking a Suspected Romance Scam Across Two Anchors Without Custodial Control
 
-**Category:** Fintech Operations / Fraud Response / Third-Party Risk  
-**Environment:** Non-custodial financial application operating on the Stellar network  
-**Case type:** Composite case based on recurring operational patterns. Details have been generalized to protect customers and business partners.
+> **TL;DR:** An alleged romance scam reached us through an Argentine anchor, leading to wallet identification and handoff to an independent African anchor. Because our app is non-custodial, we could investigate and share intel—but couldn't freeze funds or block wallets on our own.
 
-## 1. Case Overview
-
-The Argentine anchor contacted the internal team after receiving a complaint from a user who had allegedly been affected by a social engineering scam.
-
-According to the information received, a third party had impersonated a European national associated with professional sports to deceive the user in what appeared to be a romance scam.
-
-The case required coordination between the Argentine anchor, the internal operations team, and an independent African anchor. The objective was to review the available information, identify wallets associated with the alleged fraud, and communicate relevant findings to the parties responsible for assessing possible action.
-
-The incident highlighted a key operational challenge: the application could support investigation and information sharing, but it did not have direct authority to freeze funds, reverse transactions, or block wallets.
-
-## 2. Investigation and Analysis
-
-The response involved reviewing the complaint received through the Argentine anchor and coordinating the investigation across the organizations involved.
-
-The main activities included:
-
-- **Complaint review:** Examined the information provided by the Argentine anchor to understand the reported fraud and support the internal assessment.
-- **Internal coordination:** Helped coordinate the efforts required to follow up on the case and facilitate information sharing.
-- **Wallet identification:** Coordinated efforts that led to the identification of wallets associated with the alleged fraudster.
-- **Third-party reporting:** Communicated the relevant wallet information to the African anchor so that it could assess possible measures within its own policies and procedures.
-
-The investigation depended on information shared by the organizations involved. Identifying wallets associated with the alleged fraud did not, by itself, establish that the application could intervene in the transactions or funds.
-
-## 3. Key Findings
-
-The case demonstrated that fraud response in a non-custodial environment depends not only on the ability to investigate transactions, but also on the distribution of authority among the organizations involved.
-
-Three findings were particularly relevant:
-
-- **Limited direct intervention:** The application could identify and report relevant information, but could not independently freeze funds or reverse transactions.
-- **Dependence on third parties:** KYC, customer relationships, and decisions concerning accounts and transactions were handled by independent anchors.
-- **Coordination was essential:** The identification and reporting of relevant wallets required cooperation between the internal team and the anchors involved.
-
-The response therefore depended on the quality of information sharing and the ability of each organization to act within its own authority.
-
-## 4. Root Cause and Contributing Factors
-
-This case did not originate from a failure of the application's transaction processing system. It involved suspected social engineering fraud and the operational limitations of responding to it across multiple independent organizations.
-
-**Primary risk factor:** The application's ability to respond to suspected fraud was constrained by its non-custodial architecture and its reliance on independent anchors for customer and account-level decisions.
-
-Contributing factors included:
-
-- No direct technical or contractual authority to freeze funds or reverse transactions.
-- KYC processes and customer relationships managed by the anchors.
-- Different organizations responsible for different parts of the response.
-- Dependence on third-party cooperation to assess and potentially act on reported information.
-- The possibility that relevant funds could remain outside the application's control while the investigation was ongoing.
-
-These constraints created residual risk even when the investigation successfully identified and reported relevant wallets.
-
-## 5. Control Observations
-
-The case highlighted both existing capabilities and structural limitations.
-
-**Capabilities demonstrated:**
-
-- The internal team could review information received through an anchor.
-- Wallets associated with the alleged fraud could be identified through coordinated efforts.
-- Relevant information could be communicated to the anchor responsible for assessing possible measures.
-
-**Control limitations:**
-
-- The application could not directly freeze funds or reverse transactions.
-- Decisions concerning accounts and potential restrictions depended on the relevant anchors.
-- The response relied on coordination between separate organizations.
-- The original case did not establish whether formal response-time commitments or a standardized cross-organizational escalation procedure were in place.
-
-An important distinction is that identifying and reporting a risk does not mean that the risk has been mitigated. The application remained exposed to limitations in its ability to influence the final outcome.
-
-## 6. Recommendations
-
-The following improvements could strengthen the response to similar incidents:
-
-1. **Formalize escalation channels:** Define clear points of contact and escalation paths with anchors for suspected fraud cases.
-2. **Establish response expectations:** Where contractually and operationally feasible, agree on response times and prioritization criteria for urgent fraud reports.
-3. **Standardize case documentation:** Maintain consistent records of complaints, relevant transaction information, wallet identification, communications, and third-party responses.
-4. **Clarify responsibilities:** Establish a RACI matrix defining who is responsible, accountable, consulted, and informed at each stage of the response.
-5. **Evaluate detective controls:** Assess whether transaction-pattern alerts, wallet clustering, or high-risk destination monitoring could improve the identification of potentially suspicious activity.
-6. **Document residual risk:** Record the limitations created by the non-custodial model and establish a governance process for assessing and deciding how those risks should be treated.
-
-These are recommendations derived from the case analysis. They do not imply that the proposed controls or procedures have been implemented.
-
-## 7. Operational Workflow and Escalation
-
-A structured process for similar cases could follow these steps:
-
-1. **Initial report:** Receive the complaint through the relevant anchor and record the available information.
-2. **Internal assessment:** Review the information and identify the transactions or wallets potentially associated with the reported fraud.
-3. **Coordination:** Involve the relevant internal teams and anchors to establish what information is available and who has authority to act.
-4. **Third-party escalation:** Communicate relevant findings to the anchor responsible for assessing the accounts or transactions involved.
-5. **Follow-up:** Track the response and any measures taken by the relevant third party.
-6. **Case closure:** Document the outcome, outstanding limitations, and any unresolved risks.
-
-The application should distinguish between actions it can perform directly and actions that require a decision by an independent anchor.
-
-## 8. Monitoring Indicators
-
-The process could be monitored through indicators such as:
-
-- Number of suspected fraud cases received.
-- Time between initial report and internal assessment.
-- Time between internal assessment and third-party escalation.
-- Third-party response time.
-- Percentage of cases with documented outcomes.
-- Number of cases where the application identified relevant information but could not directly influence the outcome.
-- Number of recurring cases involving the same patterns or reported wallets.
-
-These indicators would help identify delays, recurring operational weaknesses, and dependencies on external organizations.
-
-## 9. Business Impact
-
-The incident illustrated the operational and reputational risks associated with suspected fraud in a non-custodial financial application.
-
-Even when the application can support an investigation, its inability to directly intervene in funds or accounts may limit the outcome available to affected users.
-
-The business therefore depends on effective coordination with its anchors. Delays, unclear responsibilities, or incomplete information sharing can reduce the effectiveness of the overall response.
-
-The non-custodial model does not eliminate fraud-related risk. It changes how that risk must be managed and which organizations have the authority to respond.
-
-## 10. Key Takeaways
-
-- Fraud response in a non-custodial environment requires coordination between organizations with different responsibilities and levels of authority.
-- Identifying suspicious wallets and reporting them are important investigative steps, but they do not guarantee that funds can be recovered or restricted.
-- Third-party dependencies should be reflected in escalation procedures, documentation, and monitoring.
-- Responsibilities should be clearly defined before an incident occurs, rather than negotiated during an urgent case.
-- Structural limitations should be documented as residual risks rather than presented as resolved issues.
+| Field | Details |
+| :--- | :--- |
+| **Domain** | Fintech Operations / Fraud Response / Third-Party Risk |
+| **Environment** | Non-custodial financial app on Stellar + independent regional anchors |
+| **Case Type** | Composite case based on recurring operational patterns |
+| **Privacy** | Generalized details; no customer-identifying data or partner secrets included |
 
 ---
 
-*This case study is based on operational experience and retrospective analysis. It is not a formal audit or compliance assessment. Recommendations describe potential improvements and do not imply that they have been implemented.*
+## 1. What Happened
+
+A user complaint of an alleged social engineering scam—specifically a romance scam involving someone impersonating a European pro-sports figure—came into our team via an Argentine anchor.
+
+Untangling it meant coordinating across three sides: the Argentine anchor, our internal ops team, and an independent African anchor. Our goal was to review what happened, pinpoint wallets tied to the alleged scam, and pass relevant findings to the parties who could actually look into account or transaction action.
+
+The catch was baked into the setup: we could help trace information and coordinate across teams, but we had no direct power to freeze money, reverse transfers, or block wallets unilaterally.
+
+## 2. How I Looked at It
+
+With a suspected scam touching multiple organizations, the real work was connecting the dots cleanly without overstating what our app could do.
+
+I focused on four practical pieces:
+* **Reviewing the complaint:** Reading through what the Argentine anchor shared to understand the story and support our internal check.
+* **Coordinating internally:** Keeping internal follow-ups and information sharing moving so nothing got lost.
+* **Pinpointing wallets:** Working across the available info to identify wallets connected to the alleged scammer.
+* **Sharing with the other anchor:** Passing the relevant wallet details to the African anchor so it could review possible steps under its own rules.
+
+Finding a wallet on-chain or in shared notes is a big investigative step—not the same thing as having the authority to stop or claw back funds.
+
+## 3. What I Found
+
+* **No direct freeze or clawback:** Our team could spot and share relevant wallet details, but couldn't independently freeze funds or reverse transactions.
+* **Third parties hold the levers:** KYC, customer relationships, and account-level decisions sat with independent anchors.
+* **Cross-team coordination mattered:** Identifying and reporting relevant wallets depended on cooperation between our internal team and the anchors involved.
+
+In a non-custodial setup, fraud response isn't just about digging into transactions—it's about how authority is split across separate companies.
+
+## 4. Why This Kept Happening (Root Cause)
+
+This wasn't a bug in payment processing; it was suspected social engineering playing out across independent organizations with different powers.
+
+**Core constraint:** Our non-custodial architecture and reliance on independent anchors shaped what we could actually do once fraud was reported.
+
+Four things added friction:
+1. **No direct intervention power:** No technical or contractual authority to freeze balances or reverse movements on our own.
+2. **Split ownership:** Anchors owned KYC and customer/account decisions, while our app had limited reach over those actions.
+3. **Multi-party coordination:** Getting the full picture required alignment across separate organizations.
+4. **Funds outside our reach:** Money could keep moving or sit outside our direct control while everyone reviewed the case.
+
+Even when you find the right wallets, that leaves real **residual risk** on the table.
+
+## 5. Control Gaps & Friction Points
+
+| Area | What Worked | Where It Hit a Wall |
+| :--- | :--- | :--- |
+| **Review & Intel** | Could review anchor reports and help identify linked wallets | Couldn't unilaterally freeze funds, reverse transfers, or block wallets |
+| **Cross-Anchor Handoff** | Could share relevant wallet findings with the African anchor | Final account or transaction decisions belonged to independent anchors |
+| **Playbook & Speed** | Teams could coordinate case-by-case | Original case didn't show formal response-time commitments or a standard cross-org escalation SOP |
+
+Spotting a risk and reporting it isn't the same as eliminating it—the gap between *knowing* and *being able to act* stays visible.
+
+## 6. How I Would Fix It
+
+* **Set clear escalation lanes:** Define named contacts and clear escalation paths with anchors for suspected fraud.
+* **Agree on response expectations:** Where contractually and operationally realistic, set target response times and urgency tiers for fraud reports.
+* **Standardize case logs:** Keep consistent notes on the complaint, transaction details, identified wallets, outreach, and anchor replies.
+* **Map out a RACI:** Spell out who is Responsible, Accountable, Consulted, and Informed at each step so nobody guesses.
+* **Explore detective signals:** Look into whether pattern alerts, wallet clustering, or high-risk destination checks could flag suspicious activity earlier.
+* **Document residual risk:** Explicitly record non-custodial limits as residual risks in governance rather than treating them as "solved."
+
+*(These are ideas from analyzing the case, not claims that every control was already live.)*
+
+## 7. Practical Workflow for Suspected Fraud Handoffs
+
+1. **Log the report:** Take in the complaint through the anchor and record what's known so far.
+2. **Do the internal check:** Review the details and identify transactions or wallets potentially tied to the scam.
+3. **Align on roles:** Bring in the right internal folks and anchors to see what data exists and who can act.
+4. **Escalate to the right anchor:** Share relevant findings with the anchor positioned to review the accounts or flows.
+5. **Follow up:** Track replies and any steps the third party takes.
+6. **Close and record:** Document the outcome, what limits applied, and any lingering risk.
+
+Always keep a clear line between what *we* can do directly and what requires an independent anchor's call.
+
+## 8. Metrics to Track If It's Working
+
+To see how smoothly cross-org fraud handling runs over time, I would watch:
+* **Suspected fraud volume:** How many cases come in.
+* **Time to internal triage:** From initial report to initial internal review.
+* **Time to anchor handoff:** From internal review to escalating relevant info to the partner.
+* **Anchor reply time:** How long third parties take to respond.
+* **Documented closure rate:** % of cases closed with clear notes and outcomes.
+* **No-lever cases:** How often we find actionable intel but can't directly affect the outcome.
+* **Repeat patterns/wallets:** Reappearance of similar schemes or flagged wallets.
+
+## 9. Business Impact
+
+Suspected fraud in a non-custodial app tests both operational discipline and trust. Even when you investigate well, not being able to freeze money or lock accounts directly can limit what gets recovered for an affected user.
+
+When coordination is slow, roles are fuzzy, or context gets lost between partners, everyone feels it—users, support, and the brand's reputation. Non-custodial doesn't mean zero fraud risk; it means managing risk through clear partnerships, sharp documentation, and honest expectations.
+
+## 10. Bottom Line
+
+In non-custodial payments, fighting fraud across borders and partners is a team sport with uneven authority. Finding a suspicious wallet and sharing it is essential—but it doesn't guarantee funds will be stopped or returned. Lock in clear roles, clean handoffs, and documented residual risks *before* an urgent scam hits your inbox, not while you're already in the middle of it.
+
+---
+
+*Note: This case study reflects operational experience and retrospective analysis, not a formal audit or compliance assessment. Recommendations describe potential improvements and do not imply that they have been implemented.*
+
