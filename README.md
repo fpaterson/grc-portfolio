@@ -49,17 +49,17 @@ This portfolio covers the critical GRC and operational risk areas of a non-custo
 
 ## Case Studies
 
-| # | Case | GRC Domains |
-|---|---|---|
-| 01 | [Payer–Account Holder Mismatch and KYB Refusal](case-studies/01-kyb-payer-mismatch) | KYB, customer due diligence, FATF, KRIs |
-| 02 | [Deposits from Third-Party Accounts](case-studies/02-deposits-third-party-accounts) | Source of funds, CDD, operational risk |
-| 03 | [Account Takeover Mitigation via Recovery Email Validation](case-studies/03-ato-recovery-email-validation) | Access control, ATO prevention, UX vs. security |
-| 04 | [Fraud Coordination in a Non-Custodial Environment](case-studies/04-fraud-stellar-nocustodial) | Third-party risk, incident response, residual risk |
-| 05 | [Request for Recipient Data After Incorrect Transfer](case-studies/05-incorrect-transfer-data-privacy) | Data privacy, access control, confidentiality |
-| 06 | [Stuck KYC Verifications and Escalation to Third Parties](case-studies/06-kyc-delays-third-party-escalation) | Third-party dependency, data handling, process reliability |
-| 07 | [Misdirected Transfer Complaint and Root Cause Analysis](case-studies/07-misdirected-transfer-rca) | Incident triage, root cause analysis, UX control gaps |
-| 08 | [Sanctions Geoblocking and Registration Error Handling](case-studies/08-sanctions-geoblocking-error-handling) | Sanctions compliance, third-party risk, error handling |
-| 09 | [Cross-Chain Unsupported Network Handling](case-studies/09-cross-chain-unsupported-network) | Transaction routing, user error prevention, UX controls |
+| # | Case Study | Core Themes | What It Covers |
+| :--- | :--- | :--- | :--- |
+| **01** | [When Business Money Lands in a Personal Account](./01-kyb-payer-mismatch/case.md) | KYB/KYC Mismatch, Onboarding Controls, Partner Escalation | Handling users with individual KYC profiles who fund transactions from LLC or corporate bank accounts. |
+| **02** | [Deposits from Third-Party Bank Accounts](./02-deposits-third-party-accounts/case.md) | Third-Party Risk, Evidence Collection, SLA Management | Navigating deposits sent from someone else's bank account when the regulated anchor holds the final decision. |
+| **03** | [Trying to Stop Account Takeovers Without Direct ID Checks](./03-ato-recovery-email-validation/case.md) | Account Security, Compensating Controls, User Friction | Using recovery-email validation to protect primary email changes in a remote support model—and handling legitimate lockouts. |
+| **04** | [Tracking a Suspected Romance Scam Across Two Anchors](./04-fraud-stellar-nocustodial/case.md) | Fraud Response, Cross-Org Coordination, Residual Risk | Investigating social engineering across regional anchors on Stellar when the app cannot directly freeze funds. |
+| **05** | ["Give Me Their Info So I Can Get My Money Back"](./05-incorrect-transfer-data-privacy/case.md) | Data Privacy, Customer Pressure, Controlled Outreach | Holding the line on user confidentiality after a mistyped transfer while offering policy-approved relay help. |
+| **06** | [Stuck KYC Checks: When Onboarding Depends on a Third Party](./06-kyc-delays-third-party-escalation/case.md) | Vendor Management, Data Minimization, Ticket Traceability | Fixing fragmented email/chat escalations and tracking partner bottlenecks without over-sharing personal data. |
+| **07** | ["The App Sent My Crypto to the Wrong Address"](./07-misdirected-transfer-rca/case.md) | Root Cause Analysis, Product UX, Incident Triage | Tracing a suspected bug or hack back to a *Send by Link* vs. external withdrawal mix-up in a memo field. |
+| **08** | ["Something's Wrong" During Sign-Up](./08-sanctions-geoblocking-error-handling/case.md) | Sanctions Risk, Inherited Controls, Error Handling | Unpacking an `HTTP 403` from an infrastructure provider without confusing generic tech errors with confirmed sanctions blocks. |
+| **09** | [USDC Withdrawn on Base When the Destination Didn't Support It](./09-cross-chain-unsupported-network/case.md) | Cross-Chain Ops, Status Visibility, Recovery Boundaries | Analyzing a network mismatch where source-chain confirmation masked an unsupported destination network. |
 
 > **Note:** All case studies contain no real customer data, volumes, dates, or partner names. Details have been generalized for portfolio purposes.
 
