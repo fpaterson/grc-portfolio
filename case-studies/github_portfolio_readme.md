@@ -18,19 +18,17 @@ Across these cases, my focus is on:
 
 ---
 
-## Case Studies Index
-
 | # | Case Study | Focus Area | Core Takeaway |
 | :- | :--- | :--- | :--- |
-| **01** | [When Business Money Lands in a Personal Account](case-studies/01-kyb-payer-mismatch/case.md) | KYB / Onboarding Risk | Catching corporate senders *after* a deposit creates avoidable friction; move the check into onboarding. |
-| **02** | [Deposits from Third-Party Bank Accounts](case-studies/02-deposits-third-party-accounts/case.md) | Third-Party Risk / Fiat Rails | When an external anchor holds the refund levers, speed comes from clean evidence packets and tracked SLAs. |
-| **03** | [Stopping Account Takeovers Without Direct ID Checks](case-studies/03-ato-recovery-email-validation/case.md) | Account Security / Compensating Controls | Requiring recovery-email confirmation adds friction against takeovers, but needs a fallback for locked-out users. |
-| **04** | [Tracking a Suspected Scam Across Two Anchors](case-studies/04-fraud-stellar-nocustodial/case.md) | Fraud Response / Non-Custodial Ops | Finding suspicious wallets is only half the battle when third parties control account freezes. |
-| **05** | ["Give Me Their Info" — Privacy Under Pressure](case-studies/05-incorrect-transfer-data-privacy/case.md) | Data Privacy / Support Boundaries | A sender's urgency to recover mistyped funds never justifies exposing another user's private info. |
-| **06** | [Stuck KYC Checks & Partner Bottlenecks](case-studies/06-kyc-delays-third-party-escalation/case.md) | Compliance Ops / Vendor Management | Outsourcing KYC doesn't outsource your responsibility to track escalations and minimize shared data. |
-| **07** | ["The App Sent My Crypto to the Wrong Address"](case-studies/07-misdirected-transfer-rca/case.md) | Incident RCA / Product UX | Separating hard transaction evidence from assumptions stops teams from chasing ghosts over a UX mix-up. |
-| **08** | ["Something's Wrong" — When a 403 Looks Like a Sanctions Block](case-studies/08-sanctions-geoblocking-error-handling/case.md) | Sanctions Risk / Error Handling | An `HTTP 403` proves a rejected request, not automatically a sanctions hit—and inherited vendor rules aren't a full compliance program. |
-| **09** | [USDC Withdrawn on an Unsupported Network](case-studies/09-cross-chain-unsupported-network/case.md) | Cross-Chain Ops / Incident Handling | Source-chain confirmation isn't end-to-end completion; warnings alone don't replace network validation. |
+| **01** | [When Business Money Lands in a Personal Account](01-kyb-payer-mismatch/case.md) | KYB / Onboarding Risk | Catching corporate senders *after* a deposit creates avoidable friction; move the check into onboarding. |
+| **02** | [Deposits from Third-Party Bank Accounts](02-deposits-third-party-accounts/case.md) | Third-Party Risk / Fiat Rails | When an external anchor holds the refund levers, speed comes from clean evidence packets and tracked SLAs. |
+| **03** | [Stopping Account Takeovers Without Direct ID Checks](03-ato-recovery-email-validation/case.md) | Account Security / Compensating Controls | Requiring recovery-email confirmation adds friction against takeovers, but needs a fallback for locked-out users. |
+| **04** | [Tracking a Suspected Scam Across Two Anchors](04-fraud-stellar-nocustodial/case.md) | Fraud Response / Non-Custodial Ops | Finding suspicious wallets is only half the battle when third parties control account freezes. |
+| **05** | ["Give Me Their Info" — Privacy Under Pressure](05-incorrect-transfer-data-privacy/case.md) | Data Privacy / Support Boundaries | A sender's urgency to recover mistyped funds never justifies exposing another user's private info. |
+| **06** | [Stuck KYC Checks & Partner Bottlenecks](06-kyc-delays-third-party-escalation/case.md) | Compliance Ops / Vendor Management | Outsourcing KYC doesn't outsource your responsibility to track escalations and minimize shared data. |
+| **07** | ["The App Sent My Crypto to the Wrong Address"](07-misdirected-transfer-rca/case.md) | Incident RCA / Product UX | Separating hard transaction evidence from assumptions stops teams from chasing ghosts over a UX mix-up. |
+| **08** | ["Something's Wrong" — When a 403 Looks Like a Sanctions Block](08-sanctions-geoblocking-error-handling/case.md) | Sanctions Risk / Error Handling | An `HTTP 403` proves a rejected request, not automatically a sanctions hit—and inherited vendor rules aren't a full compliance program. |
+| **09** | [USDC Withdrawn on an Unsupported Network](09-cross-chain-unsupported-network/case.md) | Cross-Chain Ops / Incident Handling | Source-chain confirmation isn't end-to-end completion; warnings alone don't replace network validation. |
 
 ---
 
